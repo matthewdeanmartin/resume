@@ -1,0 +1,55 @@
+# Public data for /ai/ and humans.txt. One entry per known session.
+# Historical entries reflect the available evidence, not inferred model versions.
+[[humans]]
+name = "Matthew Martin"
+url = "https://github.com/matthewdeanmartin"
+role = "Résumé, concept, writing, Angular repairs, design and publication"
+since = 2020-12-15
+
+[[sessions]]
+date = 2024-11-11
+tool = "ChatGPT"
+model = "Unknown model"
+line = "Original interactive résumé"
+source = "README"
+path = "blob/7709317/README.md"
+
+[[sessions]]
+date = 2024-11-11
+tool = "Claude.AI"
+model = "Unknown model"
+line = "Original Angular draft"
+source = "How This Was Made"
+path = "blob/7709317/hire-matt/src/app/app.component.html#L41-L57"
+
+[[sessions]]
+date = 2026-09-09
+model = "Claude Opus 5"
+tool = "Claude"
+line = "Python dependency lockfile"
+source = "f47fb12"
+path = "commit/f47fb12"
+
+[[sessions]]
+date = 2026-10-12
+model = "Claude Opus 5.5"
+tool = "Claude"
+line = "GitHub Pages action updates"
+source = "bf5360a"
+path = "commit/bf5360a"
+
+[[sessions]]
+date = 2026-10-12
+model = "Claude Opus 5.5"
+tool = "Claude"
+line = "Ruff configuration and Python dependency lockfile"
+source = "22a82fc"
+path = "commit/22a82fc"
+
+[[sessions]]
+date = 2026-12-21
+model = "GPT-6"
+tool = "Codex"
+line = "Generic Techie import, Angular 22, time machine, ATS view, personnel actions, printing, CI, tests, changelog, credits, colophon and IndieWeb markup"
+source = "2.0.0"
+path = "blob/main/CHANGELOG.md"

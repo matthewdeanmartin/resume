@@ -1,0 +1,83 @@
+name: Quality gates and Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resume-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  workflows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate CHANGELOG.md
+        run: pipx run --spec keepachangelog-manager-fork==6.10.1 kaclm validate
+      - name: Verify Actions lockfile
+        run: |
+          gh extension install github/gh-actions-lock --pin v0.4.1
+          gh actions-lock --verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Audit workflows
+        run: |
+          pipx install zizmor==1.33.1
+          zizmor --offline .github/workflows
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: hire-matt
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: hire-matt/.nvmrc
+          package-manager-cache: false
+      - name: Install verified npm
+        run: |
+          curl -fsSL https://registry.npmjs.org/npm/-/npm-12.2.3.tgz -o "$RUNNER_TEMP/npm.tgz"
+          echo 'ovmNRRe76Jvcp1E6iOePQ6H9Zr4XMOrqgfaeGNhtRvP3XSl2Lo/a9C1N5/jRlLLrsqCem/omgGdZHpZ5a6yn1Q==' | base64 -d > "$RUNNER_TEMP/npm.sha512"
+          openssl dgst -sha512 -binary "$RUNNER_TEMP/npm.tgz" | cmp - "$RUNNER_TEMP/npm.sha512"
+          tar xzf "$RUNNER_TEMP/npm.tgz" -C "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/npm-bin"
+          ln -s "$RUNNER_TEMP/package/bin/npm-cli.js" "$RUNNER_TEMP/npm-bin/npm"
+          echo "$RUNNER_TEMP/npm-bin" >> "$GITHUB_PATH"
+      - run: npm ci --no-audit --no-fund
+      - run: npm audit --audit-level=high
+      - run: npm exec -- playwright install --with-deps chromium --only-shell
+      - run: npm run quality
+      - name: Stage verified static site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: hire-matt/dist/hire-matt/browser
+
+  deploy:
+    needs: [workflows, build]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5.0.1
+        id: deployment

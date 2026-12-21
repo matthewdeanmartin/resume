@@ -1,0 +1,84 @@
+<section>
+  <h2><span>Professional Experience</span></h2>
+  @for (job of jobs(); track $index) {
+    <article [class]="facts() ? 'p-experience h-event' : ''">
+      <div class="job-heading">
+        <h3 [class]="facts() ? 'p-name p-job-title' : ''">
+          <app-resume-text [redact]="redact()" [text]="job.title" />
+        </h3>
+        <span class="period">
+          @if (facts()) {
+            <time
+              class="dt-start"
+              [class.dt-end]="job.start === job.end"
+              [attr.datetime]="job.start"
+              >{{ job.start }}</time
+            >
+            @if (job.end === null) {
+              – Current
+            } @else if (job.start !== job.end) {
+              – <time class="dt-end" [attr.datetime]="job.end">{{ job.end }}</time>
+            }
+          } @else {
+            {{ period(job) }}
+          }
+        </span>
+      </div>
+      @if (job.company) {
+        <div class="company">
+          <span [class]="facts() ? 'p-location h-card' : ''"
+            ><span [class]="facts() ? 'p-name p-org' : ''">{{ job.company }}</span></span
+          >
+        </div>
+      }
+      @if (job.bullets.length) {
+        <ul [class.p-description]="facts()">
+          @for (line of job.bullets; track $index) {
+            <li><app-resume-text [redact]="redact()" [text]="line" /></li>
+          }
+        </ul>
+      }
+    </article>
+  }
+</section>
+<section>
+  <h2><span>Technologies</span></h2>
+  <p class="skills">
+    @for (skill of skills(); track skill) {
+      @if (!$first) {
+        ·
+      }
+      <span [class.p-skill]="facts()">{{ skill }}</span>
+    }
+  </p>
+</section>
+@if (projects().length) {
+  <section>
+    <h2>
+      <span>{{ historical() ? 'Projects' : 'Pre-AI Projects, Handwritten Code' }}</span>
+    </h2>
+    @for (project of projects(); track project.name) {
+      <p class="project">
+        <a [href]="project.url">{{ project.name }}</a>
+        <app-resume-text [redact]="redact()" [text]="project.description" />
+      </p>
+    }
+  </section>
+}
+<section>
+  <h2><span>Education</span></h2>
+  @if (facts()) {
+    <p class="p-education h-event">
+      <span class="p-name">{{ education.slice(0, 2).join(', ') }}</span>,
+      <span class="p-location h-card"
+        ><span class="p-name p-org">{{ education[2] }}</span
+        >, <span class="p-region">{{ education[3] }}</span></span
+      >
+    </p>
+  } @else {
+    <p><app-resume-text [redact]="redact()" [text]="resume.education" /></p>
+  }
+  @if (!historical()) {
+    <p><app-resume-text [redact]="redact()" [text]="resume.clearance" /></p>
+  }
+</section>

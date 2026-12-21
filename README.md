@@ -1,18 +1,27 @@
-# Resume Projects
+# Matthew Martin’s interactive résumé
 
+[Read my résumé](https://matthewdeanmartin.github.io/resume/)
 
-## Angular Live Resume
+I had an idea. What if you could hire me or fire me right from my résumé? Now you can promote me, too.
 
-Done and ready! Hire and fire Matt a few clicks!
+As of January 1, 2027, I’m only open to Internal Opportunities at Booz Allen.
 
-[Live demo](https://matthewdeanmartin.github.io/resume/browser/)
+## What you can do
 
-## How this was made
+- Move the slider back to 1998 and see what I was doing with SQL Server.
+- Click **How ATS sees my résumé** to black out everything except the keywords.
+- Hire me, promote me or give me an exit interview. Each year has its own history. You can undo a decision or reset everything.
+- Click **Show future jobs**. If you need me back, click **Rehire Matt**.
+- Print my résumé or download the PDF or Word document. Those always show my actual jobs.
 
-This is a combination of AI and human written code. ChatGPT does a poor job of creating multifile coding
-projects, so you have to debug and stitch them together. ChatGPT is functionally blind, so
-I also had to pretty it up and wire it up to Github pages.
+The personnel decisions stay in your browser until you reload the page. Sharing sends a link to my original résumé.
 
-## TODO
+[Changelog](CHANGELOG.md) · [AI credits](data/credits.toml) · [Colophon](https://matthewdeanmartin.github.io/resume/colophon/) · [Contributing](CONTRIBUTING.md)
 
-Someday, I plan to write a resume fragment compiler to used in compiling custom resumes for job applications.
+## How I made this
+
+I wrote the first version with help from a chatbot in 2024. I had to fix the Angular code and get the thing to compile. In 2026 I got a chatbot to work on the code the first chatbot wrote.
+
+The [Angular app](hire-matt/README.md) uses my Generic Techie résumé. GitHub Actions builds the site, tests it and publishes the prerendered files to GitHub Pages. The old link at `/resume/browser/` redirects to `/resume/`.
+
+The Python fragment merger in `generate.py` is a separate experiment.

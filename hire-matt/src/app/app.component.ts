@@ -1,191 +1,146 @@
-// import { Component } from '@angular/core';
-// import { RouterOutlet } from '@angular/router';
-//
-// @Component({
-//   selector: 'app-root',
-//   standalone: true,
-//   imports: [RouterOutlet],
-//   templateUrl: './app.component.html',
-//   styleUrl: './app.component.scss'
-// })
-// export class AppComponent {
-//   title = 'hire-matt';
-// }
-
-// app.component.ts
-import {Component, OnInit} from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import {ActivatedRoute, RouterModule, RouterOutlet} from "@angular/router";
-
-interface Job {
-  title: string;
-  company: string;
-  period: string;
-  responsibilities: string[];
-}
+import { Component, computed, signal } from '@angular/core';
+import { KeyValuePipe } from '@angular/common';
+import {
+  LucideMoon,
+  LucideSun,
+  LucideShare2,
+  LucidePrinter,
+  LucideFileText,
+  LucideFileDown,
+  LucideMail,
+  LucideMapPin,
+  LucideUserRoundPlus,
+  LucideUserRoundMinus,
+  LucideChevronsUp,
+  LucideScanText,
+  LucideTelescope,
+  LucideRotateCcwClock,
+  LucideUndo2,
+  LucideRotateCcw,
+  LucideArrowUpRight,
+  LucideContact,
+} from '@lucide/angular';
+import resume from '../data/resume.json';
+import { Decision, decide, firstYear, futureJobs, jobsAt, present, skillsFor } from './career';
+import { Personnel } from './personnel';
+import { Share } from './share';
+import { Experience } from './experience';
+import { ResumeText } from './resume-text';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [CommonModule, FormsModule,
-    //RouterOutlet,
-    RouterModule],
+  imports: [
+    KeyValuePipe,
+    Personnel,
+    Experience,
+    ResumeText,
+    Share,
+    LucideMoon,
+    LucideSun,
+    LucideShare2,
+    LucidePrinter,
+    LucideFileText,
+    LucideFileDown,
+    LucideMail,
+    LucideMapPin,
+    LucideUserRoundPlus,
+    LucideUserRoundMinus,
+    LucideChevronsUp,
+    LucideScanText,
+    LucideTelescope,
+    LucideRotateCcwClock,
+    LucideUndo2,
+    LucideRotateCcw,
+    LucideArrowUpRight,
+    LucideContact,
+  ],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  host: { '[class.dark]': 'dark()' },
 })
-export class AppComponent implements OnInit{
-  private fragment: string="";
+export class AppComponent {
+  readonly resume = resume;
 
-  constructor(private route: ActivatedRoute) {
-  }
-  personalInfo = {
-    name: 'MATTHEW MARTIN',
-    location: 'Herndon, VA 20171',
-    phone: '571-247-6010',
-    email: 'matthewdeanmartin@gmail.com',
-    github: 'https://github.com/matthewdeanmartin',
-    summary: "I'm a python/dotnet software developer. Lapsed Secret Clearance. See long resume for keywords.",
-    howMade: "Mixture of LLM and human code. Click here to see how I made this site.",
-  };
+  readonly firstYear = firstYear;
 
-  experience: Job[] = [
-    {
-      title: 'Tech Lead (Supervisor)',
-      company: 'Artemis Consulting',
-      period: '2019-',
-      responsibilities: [
-        'Support contract for US Copyright Office',
-        'Wrote significant amounts of code in Python, TypeScript, Gitlab build scripts, Terraform code in all areas of the application.',
-        'Led technical team to deliver the Public Record copyright search engine to production, starting from a greenfield application.',
-        'Supervisor for 3-5 subordinates, mostly software developers. Conducted technical interviews, wrote tickets, set quality standards, filled skill gaps, retained core dev team for five years.',
-        'Maintained good relationships with client. Participated and complied with all areas of Scrum and SAFe software methodology.'
-      ]
-    },
-    {
-      title: 'Systems Architect',
-      company: 'ASRC',
-      period: '2019-2019',
-      responsibilities: [
-        'Support contract for USPTO',
-        'Participate in various proof of concepts for docker, kiosks, RPA, Azure Chatbots.'
-      ]
-    },
-    {
-      title: 'Software Developer (Supervisor)',
-      company: 'Burson Marsteller',
-      period: '2016-2019',
-      responsibilities: [
-        'Supervisor for 2-5 software developers.',
-        'Maintenance development on legacy marketing and public relations analytics apps.'
-      ]
-    },
-    {
-      title: 'Senior Software Engineer',
-      company: 'Forsmarsh',
-      period: '2014-2016',
-      responsibilities: [
-        'Support contracts for NIST and Veteran\'s Administration',
-        'Worked with .NET and Python'
-      ]
-    },
-    {
-      title: 'Software Developer',
-      company: 'CACI',
-      period: '2012-2014',
-      responsibilities: [
-        'Support contract for Department of Defense at the Pentagon (Secret Clearance)',
-        'Maintenance developer for a Javascript, Telerik and ASP.NET hybrid front end.'
-      ]
-    },
-    {
-      title: 'Senior Consultant',
-      company: 'Procentrix',
-      period: '2008-2012',
-      responsibilities: [
-        'Support contract for TSA (Public Trust)',
-        'Maintenance developer for a ASP.NET and SQL Server application'
-      ]
-    },
-    {
-      title: 'DBA/Software Developer III',
-      company: 'DRC',
-      period: '2005-2008',
-      responsibilities: [
-        'Support contracts for USAF and NARA (Secret Clearance)',
-        'SQL Server DBA tasks as well as application development tasks in C#, ASP, ASP.NET'
-      ]
-    },
-    {
-      title: 'Systems Developer I',
-      company: 'Prince William County',
-      period: '1998-2005',
-      responsibilities: [
-        'Worked as a Systems Developer for Prince William County'
-      ]
+  readonly year = signal(present);
+  readonly dark = signal(false);
+  readonly ats = signal(false);
+  readonly future = signal(false);
+  readonly rehired = signal(false);
+  readonly lastYear = computed(() => (this.future() ? Math.max(present, 2027) : present));
+  readonly shownYear = computed(() => (this.future() ? this.lastYear() : this.year()));
+  readonly ticks = computed(() =>
+    Array.from({ length: 5 }, (_, i) =>
+      Math.round(firstYear + ((this.lastYear() - firstYear) * i) / 4),
+    ),
+  );
+  readonly historical = computed(() => this.year() !== present);
+  // Each year has its own decisions. Moving the slider never rewrites the original document.
+  readonly changes = signal<{ year: number; decision: Decision }[]>([]);
+  readonly decisions = computed(() => this.changes().filter((item) => item.year === this.year()));
+  readonly jobs = computed(() => {
+    const year = this.year();
+    const jobs = this.decisions().reduce(
+      (jobs, change) => decide(jobs, change.decision, year),
+      jobsAt(year),
+    );
+    return this.future() ? futureJobs(jobs, this.rehired()) : jobs;
+  });
+  readonly modified = computed(
+    () => this.historical() || this.ats() || this.future() || this.changes().length > 0,
+  );
+  readonly summary = computed(() =>
+    this.historical() ? skillsFor(this.jobs()).slice(0, 6).join(' · ') : resume.summary,
+  );
+  readonly message = computed(() => {
+    if (this.future()) return 'Future jobs';
+    const change = this.decisions().at(-1)?.decision;
+    if (!change) return this.historical() ? 'My résumé in ' + this.year() : '';
+    switch (change.type) {
+      case 'fire':
+        return (
+          change.reason +
+          (change.reference ? ' Thanks for the reference.' : ' I’ll update my résumé.')
+        );
+      case 'hire':
+        return 'I got the job.';
+      case 'promote':
+        return 'I got a promotion.';
     }
-  ];
+  });
 
-  skills = [
-    'Expert: Python, C#, TypeScript, Javascript. Good enough: Java. Legacy: VB6, VBA, VB.NET. Willing to learn: Rust, Go, PHP, Ruby',
-    'Ops: SQL Server, Postgres, REDIS, Opensearch, Bash, Terraform, Docker',
-    'Cloud: AWS EC2, ECS, ECR, RDS, API Gateway, ALB, DynamoDB, SQS, some Azure',
-  ];
+  setYear(value: number) {
+    this.year.set(Math.min(value, present));
+    this.future.set(false);
+    this.rehired.set(false);
+  }
 
-  education = [
-    {
-      degree: 'Masters of Economics',
-      institution: 'University of Akron, Ohio',
-      period: '1996-1998',
-    },
-    {
-      degree: 'BSBA Finance',
-      institution: 'University of Akron, Ohio',
-      period: '1990-1996',
-    },
-  ];
+  toggleFuture() {
+    this.year.set(present);
+    this.future.update((value) => !value);
+    this.rehired.set(false);
+  }
 
-  showHireDialog = false;
-  newJob: Partial<Job> = {};
+  act(decision: Decision) {
+    this.changes.update((history) => [...history, { year: this.year(), decision }]);
+  }
 
-  fireFromPosition(index: number) {
-    if (index === 0) {
-      const today = new Date().toISOString().split('T')[0];
-      this.experience[index].period = `${this.experience[index].period.split('-')[0]}-${today}`;
-    } else {
-      this.experience.splice(index, 1);
+  undo() {
+    if (this.rehired()) this.rehired.set(false);
+    else if (this.future()) this.future.set(false);
+    else {
+      const last = this.decisions().at(-1);
+      this.changes.update((history) => history.filter((item) => item !== last));
     }
   }
 
-  openHireDialog() {
-    this.showHireDialog = true;
-    this.newJob = {};
+  reset() {
+    this.setYear(present);
+    this.changes.set([]);
+    this.ats.set(false);
   }
 
-  closeHireDialog() {
-    this.showHireDialog = false;
-  }
-
-  hire() {
-    const today = new Date().toISOString().split('T')[0];
-    const newJob: Job = {
-      title: this.newJob.title || '',
-      company: this.newJob.company || '',
-      period: `${today}-Present`,
-      responsibilities: [],
-    };
-    this.experience.unshift(newJob);
-    this.closeHireDialog();
-  }
-
-  ngOnInit() {
-    this.route.fragment.subscribe(fragment => {
-      if (fragment) {
-        const candidate = document.querySelector('#' + fragment);
-        if (candidate){
-          candidate.scrollIntoView();
-        }
-      }
-    });
+  print() {
+    window.print();
   }
 }

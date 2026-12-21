@@ -1,0 +1,12 @@
+node_modules
+dist
+.angular
+tmp
+.vscode
+coverage
+generated
+test-results
+playwright-report
+package-lock.json
+src/data/resume.json
+public/*.vcf

@@ -1,38 +1,68 @@
 {
   "name": "hire-matt",
-  "version": "0.0.0",
-  "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test"
-  },
+  "version": "2.0.0",
   "private": true,
+  "packageManager": "npm@12.2.3",
+  "engines": {
+    "node": "26.15.1",
+    "npm": "12.2.3"
+  },
+  "scripts": {
+    "start": "node scripts/pages.mjs --dev && ng serve",
+    "build": "ng build && node scripts/pages.mjs",
+    "preview": "node scripts/preview.mjs",
+    "sync": "python scripts/sync.py",
+    "lint": "eslint src && tsc --noEmit -p tsconfig.app.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "ng test --watch=false",
+    "e2e": "playwright test",
+    "quality": "npm run format:check && npm run lint && npm test && npm run build && npm run e2e"
+  },
   "dependencies": {
-    "@angular/animations": "^17.3.0",
-    "@angular/common": "^17.3.0",
-    "@angular/compiler": "^17.3.0",
-    "@angular/core": "^17.3.0",
-    "@angular/forms": "^17.3.0",
-    "@angular/platform-browser": "^17.3.0",
-    "@angular/platform-browser-dynamic": "^17.3.0",
-    "@angular/router": "^17.3.0",
-    "rxjs": "~7.8.0",
-    "tslib": "^2.3.0",
-    "zone.js": "~0.14.3"
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/platform-server": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@angular/ssr": "22.3.2",
+    "@fontsource-variable/eb-garamond": "5.3.1",
+    "@fontsource-variable/source-sans-3": "5.3.2",
+    "@lucide/angular": "1.94.0",
+    "rxjs": "7.8.2",
+    "tslib": "2.9.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^17.3.8",
-    "@angular/cli": "^17.3.8",
-    "@angular/compiler-cli": "^17.3.0",
-    "@types/jasmine": "~5.1.0",
-    "jasmine-core": "~5.1.0",
-    "karma": "~6.4.0",
-    "karma-chrome-launcher": "~3.2.0",
-    "karma-coverage": "~2.2.0",
-    "karma-jasmine": "~5.1.0",
-    "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.4.2"
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "angular-eslint": "22.8.0",
+    "eslint": "10.17.0",
+    "jsdom": "31.3.0",
+    "lighthouse": "13.9.1",
+    "microformats-parser": "2.0.6",
+    "micromark": "4.0.3",
+    "prettier": "3.10.3",
+    "smol-toml": "1.9.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "esbuild": false,
+    "fsevents": false,
+    "lmdb": false,
+    "msgpackr-extract": false
+  },
+  "overrides": {
+    "microformats-parser": {
+      "parse5": "8.1.1"
+    }
   }
 }

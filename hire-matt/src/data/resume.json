@@ -1,0 +1,166 @@
+{
+  "name": "Matthew Martin",
+  "location": "Herndon, VA 20171",
+  "phone": "571-247-6010",
+  "email": "matthewdeanmartin@gmail.com",
+  "summary": "Architect, DevOps specialist, developer of cloud native applications in Python and TypeScript.",
+  "education": "BSBA Finance, Masters of Economics, University of Akron, Ohio",
+  "clearance": "Public Trust. Eligible for Clearance.",
+  "profiles": {
+    "GitHub": "https://github.com/matthewdeanmartin",
+    "LinkedIn": "https://linkedin.com/in/matthewdeanmartin",
+    "Mastodon": "https://mastodon.social/@mistersql",
+    "Bluesky": "https://bsky.app/profile/mistersql.bsky.social"
+  },
+  "jobs": [
+    {
+      "title": "DevOps Engineer",
+      "company": "Booz Allen",
+      "start": 2025,
+      "end": null,
+      "tools": [
+        "CloudFormation",
+        "Docker",
+        "AWS Lambda"
+      ],
+      "bullets": [
+        "Wrote TypeScript CDK to deploy AWS Cloud infrastructure for a payments application.",
+        "Wrote GitLab pipelines to integrate Angular, Java, Python, PostgreSQL applications with AWS cloud services and deployed them to ECS.",
+        "Wrote infrastructure as code for a federal financial institution using TypeScript CDK, GitLab, Bash, including unit, integration and snapshot tests. Tests found unexpected changes, bugs, and security issues.",
+        "Worked with the client to architect AWS serverless application. Developed it using Python Lambdas, SQS, SNS, S3, EventBridge, DynamoDB. Features chosen to guarantee run to completion, with retries and failure alerts."
+      ]
+    },
+    {
+      "title": "Python and AWS Cloud Developer",
+      "company": "Artemis Consulting",
+      "start": 2019,
+      "end": 2024,
+      "tools": [
+        "GitLab CI",
+        "Selenium"
+      ],
+      "bullets": [
+        "Wrote backend Python code for US Copyright Office for OpenAPI microservices support copyright search.",
+        "Wrote Python microservices hosted in ECS. Wrote GitLab build scripts that deployed all artifacts to ECR. Wrote Terraform code to deploy all other parts of application.",
+        "Did unit testing with pytest. Also used LocalStack/Moto, load testing, end-to-end testing.",
+        "Wrote Python for microservices, TypeScript for frontend, GitLab build scripts, Terraform code for AWS infrastructure, OpenSearch/Elasticsearch, DynamoDB, Redis and PostgreSQL for persistence.",
+        "Led technical team to deliver the Public Record copyright search engine to production, starting from a greenfield application."
+      ]
+    },
+    {
+      "title": "Systems Architect",
+      "company": "ASRC",
+      "start": 2019,
+      "end": 2019,
+      "tools": [
+        "Kubernetes",
+        "Azure",
+        "Jenkins"
+      ],
+      "bullets": [
+        "US Patent & Trademark Office (USPTO): Proofs of concept for Docker, UiPath RPA, chatbots."
+      ]
+    },
+    {
+      "title": "Software Developer",
+      "company": "Burson Marsteller",
+      "start": 2016,
+      "end": 2019,
+      "tools": [
+        "Celery",
+        "Ansible"
+      ],
+      "bullets": [
+        "Fixed bugs for existing Angular and Django application to fix performance problems.",
+        "Wrote code for serverless data collection job manager with Step Functions, AWS Lambdas to avoid long-term server maintenance and costs."
+      ]
+    },
+    {
+      "title": "Senior Software Engineer",
+      "company": "Fors Marsh",
+      "start": 2014,
+      "end": 2016,
+      "tools": [
+        "TypeScript",
+        "JavaScript"
+      ],
+      "bullets": [
+        "Made interactive survey software in Python reliable and deployable to end-user machines."
+      ]
+    },
+    {
+      "title": "Software Developer",
+      "company": "CACI",
+      "start": 2012,
+      "end": 2014,
+      "tools": [
+        "C#",
+        "ASP.NET",
+        "PL/SQL"
+      ],
+      "bullets": [
+        "Solved speed, reliability problems with a backend application that generated budget documents."
+      ]
+    },
+    {
+      "title": "Senior Consultant",
+      "company": "Procentrix",
+      "start": 2008,
+      "end": 2012,
+      "tools": [
+        "T-SQL",
+        "JavaScript"
+      ],
+      "bullets": [
+        "I maintained a C#, ASP.NET and SQL Server application for TSA to track investigation cases."
+      ]
+    },
+    {
+      "title": "DBA/Software Developer III",
+      "company": "DRC",
+      "start": 2005,
+      "end": 2008,
+      "tools": [
+        "SSIS",
+        "VB.NET"
+      ],
+      "bullets": [
+        "Supported contracts for USAF and NARA: SQL DBA and C#/ASP.NET development for various simulation and aircraft maintenance applications."
+      ]
+    },
+    {
+      "title": "Systems Developer I",
+      "company": "Prince William County",
+      "start": 1998,
+      "end": 2005,
+      "tools": [
+        "T-SQL",
+        "Visual FoxPro",
+        "VBA"
+      ],
+      "bullets": [
+        "Did database development and management with SQL Server for support of accounting reports and tax bill generation. Wrote SQL queries and SQL stored procedures for finding data quality problems before they reached tax bills."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Dedlin",
+      "year": 2022,
+      "url": "https://github.com/matthewdeanmartin/dedlin/tree/last_code_before_ai",
+      "description": "Python text editor similar to edlin. Written to see if it would make for a good interview question."
+    },
+    {
+      "name": "jiggle_version",
+      "year": 2018,
+      "url": "https://github.com/matthewdeanmartin/jiggle_version/tree/last_code_before_ai",
+      "description": "Python version number management and synchronization tool."
+    },
+    {
+      "name": "Toki pona parser",
+      "year": 2014,
+      "url": "https://github.com/matthewdeanmartin/tokipona.parser/tree/last_code_before_ai",
+      "description": "Natural language parser in C#/.NET using mostly order of operator precedence to parse an artificial language. Useful for spell, grammar check, syntax highlighting and linguistic gloss creation."
+    }
+  ]
+}

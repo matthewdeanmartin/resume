@@ -1,0 +1,72 @@
+<dialog #modal aria-labelledby="action-title">
+  <button class="icon close" type="button" (click)="modal.close()" aria-label="Close">
+    <svg lucideX></svg>
+  </button>
+  <p class="eyebrow">Personnel · Simulation</p>
+  <form (ngSubmit)="submit()" ngNativeValidate>
+    @switch (action()) {
+      @case ('hire') {
+        <h2 id="action-title">Hire Matt</h2>
+        <label
+          >Job title<input
+            name="title"
+            [(ngModel)]="title"
+            maxlength="70"
+            required
+            pattern=".*\S.*"
+            placeholder="Software Engineer"
+        /></label>
+        <label
+          >Company<input
+            name="company"
+            [(ngModel)]="company"
+            maxlength="70"
+            required
+            pattern=".*\S.*"
+        /></label>
+      }
+      @case ('promote') {
+        <h2 id="action-title">Promote Matt</h2>
+        <p>{{ job().title }} · {{ job().company }}</p>
+        <label
+          >New job title
+          <select name="title" [(ngModel)]="title" required>
+            @for (option of promotions; track option) {
+              @if (option !== job().title) {
+                <option [value]="option">{{ option }}</option>
+              }
+            }
+          </select>
+        </label>
+      }
+      @case ('fire') {
+        <h2 id="action-title">Exit interview</h2>
+        <p>{{ job().title }} · {{ job().company }}</p>
+        <label
+          >Why am I leaving?
+          <select name="reason" [(ngModel)]="reason" required>
+            <option value="" disabled>Pick a reason</option>
+            @for (option of reasons; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </label>
+        <label
+          >Can I use you as a reference?
+          <select name="reference" [(ngModel)]="reference">
+            <option [ngValue]="true">Yes</option>
+            <option [ngValue]="false">No</option>
+          </select>
+        </label>
+      }
+    }
+    <div class="form-actions">
+      <button type="button" (click)="modal.close()">Cancel</button>
+      <button type="submit" [class]="action() === 'fire' ? 'danger' : 'primary'">
+        {{
+          action() === 'hire' ? 'Hire Matt' : action() === 'promote' ? 'Promote Matt' : 'Fire Matt'
+        }}
+      </button>
+    </div>
+  </form>
+</dialog>

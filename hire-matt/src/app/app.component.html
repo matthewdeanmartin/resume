@@ -1,64 +1,174 @@
-<div class="container mx-auto px-4 py-8">
-  <h1 class="text-3xl font-bold mb-4">{{ personalInfo.name }}</h1>
-  <p class="mb-2">{{ personalInfo.location }} | {{ personalInfo.phone }} | {{ personalInfo.email }}</p>
-  <p class="mb-4"><a href="{{ personalInfo.github }}">{{ personalInfo.github }}</a></p>
-  <p class="mb-6">{{ personalInfo.summary }}</p>
-
-  <p class="mb-6"><a href="#how-made">{{ personalInfo.howMade }}</a></p>
-
-
-  <h2 class="text-2xl font-semibold mb-4">Professional Experience</h2>
-  <button (click)="openHireDialog()" class="bg-green-500 text-white px-4 py-2 rounded mb-6">Hire!</button>
-
-  <div *ngIf="showHireDialog" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex justify-center items-center">
-    <div class="bg-white p-6 rounded-lg">
-      <h2 class="text-xl font-bold mb-4">Add New Job</h2>
-      <input [(ngModel)]="newJob.title" placeholder="Job Title" class="border p-2 mb-2 w-full">
-      <input [(ngModel)]="newJob.company" placeholder="Company" class="border p-2 mb-2 w-full">
-      <button (click)="hire()" class="bg-green-500 text-white px-4 py-2 rounded mr-2">Hire</button>
-      <button (click)="closeHireDialog()" class="bg-gray-500 text-white px-4 py-2 rounded">Cancel</button>
+<div class="sheet h-resume">
+  <data class="p-name" [value]="resume.name"></data>
+  <data class="p-summary" [value]="resume.summary"></data>
+  <nav class="tools" aria-label="Résumé tools">
+    <div class="identity">
+      <span class="seal" aria-hidden="true">M</span><span class="eyebrow">Curriculum Vitae</span>
     </div>
-  </div>
-
-  <div *ngFor="let job of experience; let i = index" class="mb-6">
-    <div class="flex justify-between items-center">
-      <h3 class="text-xl font-semibold">{{ job.title }}, {{ job.company }}, {{ job.period }}</h3>
-      <button (click)="fireFromPosition(i)" class="bg-red-500 text-white px-4 py-2 rounded">Fire!</button>
+    <div class="downloads">
+      <a href="Matthew_Martin.pdf" download aria-label="Download PDF"
+        ><svg lucideFileDown></svg>PDF</a
+      >
+      <a href="Matthew_Martin.docx" download aria-label="Download Word"
+        ><svg lucideFileText></svg>Word</a
+      >
+      <button (click)="print()"><svg lucidePrinter></svg>Print</button>
+      <button (click)="sharing.open()"><svg lucideShare2></svg>Share</button>
+      <button
+        class="icon"
+        (click)="dark.set(!dark())"
+        aria-label="Dark mode"
+        [attr.aria-pressed]="dark()"
+      >
+        @if (dark()) {
+          <svg lucideSun></svg>
+        } @else {
+          <svg lucideMoon></svg>
+        }
+      </button>
     </div>
-    <ul class="list-disc list-inside">
-      <li *ngFor="let responsibility of job.responsibilities">{{ responsibility }}</li>
-    </ul>
+  </nav>
+  <div class="print-only">
+    <p class="print-name">{{ resume.name }}</p>
+    <p>{{ resume.location }} · {{ resume.phone }} · {{ resume.email }}</p>
+    <p>{{ resume.profiles.GitHub }}</p>
+    <p>{{ resume.summary }}</p>
+    <p>As of January 1, 2027, I’m only open to Internal Opportunities at Booz Allen.</p>
   </div>
+  <main [class.redacted]="ats()" [class.alternate]="modified()">
+    <header class="p-contact h-card">
+      <div class="name">
+        <h1>
+          <a class="p-name u-url u-uid" href="./"
+            ><span>{{ resume.name }}</span></a
+          >
+        </h1>
+      </div>
+      <p class="summary"><app-resume-text [redact]="ats()" [text]="summary()" /></p>
+      <div class="contacts">
+        <span
+          ><svg lucideMapPin></svg
+          ><span
+            ><span class="p-locality">Herndon</span>, <span class="p-region">VA</span></span
+          ></span
+        >
+        <a class="u-email" [href]="'mailto:' + resume.email" [title]="resume.email"
+          ><svg lucideMail></svg>Email</a
+        >
+        @for (link of resume.profiles | keyvalue: null; track link.key) {
+          <a class="u-url" [href]="link.value" rel="me"
+            >{{ link.key }}<svg lucideArrowUpRight></svg
+          ></a>
+        }
+      </div>
+      @if (!historical()) {
+        <p class="availability">
+          <span
+            >As of January 1, 2027, I’m only open to
+            <strong>Internal Opportunities at Booz Allen</strong>.</span
+          >
+        </p>
+      }
+    </header>
 
+    <section class="controls" aria-label="Interactive résumé">
+      <div class="machine">
+        <label for="year"><svg lucideRotateCcwClock></svg>Résumé time machine</label>
+        <div class="years">
+          <input
+            #range
+            id="year"
+            type="range"
+            [min]="firstYear"
+            [max]="lastYear()"
+            [value]="shownYear()"
+            (input)="setYear(range.valueAsNumber)"
+            [style.--progress]="(100 * (shownYear() - firstYear)) / (lastYear() - firstYear) + '%'"
+          />
+          <div class="ticks" aria-hidden="true">
+            @for (tick of ticks(); track tick) {
+              <span [class.selected]="tick === shownYear()">{{ tick }}</span>
+            }
+          </div>
+        </div>
+        <output for="year">{{ shownYear() }}</output>
+      </div>
+      <div class="actions">
+        <div class="personnel">
+          @if (future()) {
+            @if (!rehired()) {
+              <button class="primary" (click)="rehired.set(true)">
+                <svg lucideUserRoundPlus></svg>Rehire Matt
+              </button>
+            } @else {
+              <span>I’m back.</span>
+            }
+          } @else {
+            <button class="primary" (click)="personnel.open('hire')">
+              <svg lucideUserRoundPlus></svg>Hire Matt
+            </button>
+            <button (click)="personnel.open('promote')" [disabled]="jobs()[0].end !== null">
+              <svg lucideChevronsUp></svg>Promote
+            </button>
+            <button
+              class="fire"
+              (click)="personnel.open('fire')"
+              [disabled]="jobs()[0].end !== null"
+            >
+              <svg lucideUserRoundMinus></svg>Fire
+            </button>
+          }
+        </div>
+        <div class="views">
+          <button (click)="ats.set(!ats())" [attr.aria-pressed]="ats()">
+            <svg lucideScanText></svg>How ATS sees my résumé
+          </button>
+          <button (click)="toggleFuture()" [attr.aria-pressed]="future()">
+            <svg lucideTelescope></svg>{{ future() ? 'Hide' : 'Show' }} future jobs
+          </button>
+        </div>
+      </div>
+      <div class="notice" role="status">
+        @if (modified()) {
+          <span>
+            @if (future() || decisions().length) {
+              <strong>Simulation</strong> ·
+            }
+            {{ message() }}
+            @if (ats()) {
+              {{ message() ? ' · ' : '' }}ATS view
+            }
+          </span>
+          @if (future() || decisions().length) {
+            <button (click)="undo()"><svg lucideUndo2></svg>Undo</button>
+          }
+          <button (click)="reset()"><svg lucideRotateCcw></svg>Reset</button>
+        }
+      </div>
+    </section>
 
-  <h2 class="text-2xl font-semibold mb-4">Skills</h2>
-  <ul class="list-disc list-inside">
-    <li *ngFor="let skill of skills">{{ skill }}</li>
-  </ul>
+    <app-experience [facts]="!modified()" [jobs]="jobs()" [redact]="ats()" [year]="year()" />
+  </main>
 
-  <h2 class="text-2xl font-semibold my-4">Education</h2>
-  <div *ngFor="let edu of education" class="mb-2">
-    <p><strong>{{ edu.degree }}</strong>, {{ edu.institution }}, {{ edu.period }}</p>
-  </div>
-
-  <a id="how-made"><h2 class="text-2xl font-semibold my-4">How This Was Made</h2></a>
-  <div class="mb-2">
-    <p>I had the funny idea of, "What if someone could both hire and fire you from your resume, just by clicking a
-      few buttons?".</p>
-    <p>
-      I prompted Claude.AI, which can't compile TypeScript, so I copied it over to a fresh Angular project made with
-      `ng init` and I removed the boilerplate. Initially nothing worked because Clauded create an app expecting
-      AppModule and
-      now the Angular team is pushing the "standalone" model. I switched the config and imports to standalone.
-    </p>
-    <p>The bots are not able to create entire applications, at best, they can create a section of an application and a
-      human must tie the pieces together.</p>
-    <p>The CSS is from <a href="https://github.com/vincentdoerig/latex-css">latex-css</a>, which by default is very
-      narrow, so I overrode the width.</p>
-    <p>If this was a professional product, I'd add a build script, unittests and package it in a Dockerfile along with
-      nginx. Instead this will be published on Github so that there is a convenient link to it.</p>
-  </div>
+  @if (modified()) {
+    <app-experience class="print-only" [jobs]="resume.jobs" />
+  }
+  <footer>
+    <a href="Matthew_Martin.vcf" download><svg lucideContact></svg>Save contact</a>
+    <a href="https://github.com/matthewdeanmartin/matthewdeanmartin#resumes"
+      >Other résumés <svg lucideArrowUpRight></svg
+    ></a>
+    <a href="https://github.com/matthewdeanmartin/resume"
+      >Source code <svg lucideArrowUpRight></svg
+    ></a>
+    <nav aria-label="About this site">
+      <a href="changelog/">Changelog</a>
+      <a href="ai/">AI credits</a>
+      <a href="colophon/">Colophon</a>
+      <a href="resume.md">Plain text</a>
+      <a href="atom.xml">Atom</a>
+    </nav>
+  </footer>
 </div>
-
-
-<!--<router-outlet />-->
+<app-personnel #personnel [job]="jobs()[0]" (decided)="act($event)" />
+<app-share #sharing />
