@@ -2,6 +2,8 @@ import { Component, computed, signal } from '@angular/core';
 import { KeyValuePipe } from '@angular/common';
 import {
   LucideMoon,
+  LucideSlidersHorizontal,
+  LucideX,
   LucideSun,
   LucideShare2,
   LucidePrinter,
@@ -21,7 +23,16 @@ import {
   LucideContact,
 } from '@lucide/angular';
 import resume from '../data/resume.json';
-import { Decision, decide, firstYear, futureJobs, jobsAt, present, skillsFor } from './career';
+import {
+  Decision,
+  decide,
+  firstYear,
+  futureJobs,
+  rehire,
+  jobsAt,
+  present,
+  skillsFor,
+} from './career';
 import { Personnel } from './personnel';
 import { Share } from './share';
 import { Experience } from './experience';
@@ -36,6 +47,8 @@ import { ResumeText } from './resume-text';
     ResumeText,
     Share,
     LucideMoon,
+    LucideSlidersHorizontal,
+    LucideX,
     LucideSun,
     LucideShare2,
     LucidePrinter,
@@ -66,7 +79,10 @@ export class AppComponent {
   readonly dark = signal(false);
   readonly ats = signal(false);
   readonly future = signal(false);
-  readonly rehired = signal(false);
+  readonly projected = signal<
+    { jobs: ReturnType<typeof jobsAt>; rehired: boolean; decision?: Decision }[]
+  >([]);
+  readonly rehired = computed(() => this.projected().at(-1)?.rehired ?? false);
   readonly lastYear = computed(() => (this.future() ? Math.max(present, 2027) : present));
   readonly shownYear = computed(() => (this.future() ? this.lastYear() : this.year()));
   readonly ticks = computed(() =>
@@ -84,7 +100,7 @@ export class AppComponent {
       (jobs, change) => decide(jobs, change.decision, year),
       jobsAt(year),
     );
-    return this.future() ? futureJobs(jobs, this.rehired()) : jobs;
+    return this.future() ? (this.projected().at(-1)?.jobs ?? futureJobs(jobs, false)) : jobs;
   });
   readonly modified = computed(
     () => this.historical() || this.ats() || this.future() || this.changes().length > 0,
@@ -93,8 +109,10 @@ export class AppComponent {
     this.historical() ? skillsFor(this.jobs()).slice(0, 6).join(' · ') : resume.summary,
   );
   readonly message = computed(() => {
-    if (this.future()) return 'Future jobs';
-    const change = this.decisions().at(-1)?.decision;
+    const change = this.future()
+      ? this.projected().at(-1)?.decision
+      : this.decisions().at(-1)?.decision;
+    if (this.future() && !change) return 'Future jobs';
     if (!change) return this.historical() ? 'My résumé in ' + this.year() : '';
     switch (change.type) {
       case 'fire':
@@ -112,21 +130,32 @@ export class AppComponent {
   setYear(value: number) {
     this.year.set(Math.min(value, present));
     this.future.set(false);
-    this.rehired.set(false);
+    this.projected.set([]);
   }
 
   toggleFuture() {
     this.year.set(present);
     this.future.update((value) => !value);
-    this.rehired.set(false);
+    this.projected.set([]);
+  }
+
+  rehire() {
+    const jobs = rehire(this.jobs(), this.shownYear());
+    this.projected.update((history) => [...history, { jobs, rehired: true }]);
   }
 
   act(decision: Decision) {
+    if (this.future()) {
+      const jobs = decide(this.jobs(), decision, this.shownYear());
+      const rehired = this.rehired();
+      this.projected.update((history) => [...history, { jobs, rehired, decision }]);
+      return;
+    }
     this.changes.update((history) => [...history, { year: this.year(), decision }]);
   }
 
   undo() {
-    if (this.rehired()) this.rehired.set(false);
+    if (this.projected().length) this.projected.update((history) => history.slice(0, -1));
     else if (this.future()) this.future.set(false);
     else {
       const last = this.decisions().at(-1);

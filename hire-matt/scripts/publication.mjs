@@ -203,7 +203,7 @@ ${discovery('../')}
 <link rel="stylesheet" href="../${styles}">
 </head><body class="publication">
 <div class="sheet">
-<nav class="tools" aria-label="Site"><a class="identity" href="../"><span class="seal" aria-hidden="true">M</span>Matthew Martin</a><div>${nav}</div></nav>
+<nav class="tools" aria-label="Site"><a class="identity" href="../">Matthew Martin</a><div>${nav}</div></nav>
 <main${slug === 'changelog' ? ' class="h-feed"' : ''}>
 <h1 class="p-name">${title}</h1>
 ${slug === 'changelog' ? '<p class="byline"><a class="p-author h-card" href="../">Matthew Martin</a> · <a href="../atom.xml">Atom</a></p>' : ''}

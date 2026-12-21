@@ -24,13 +24,39 @@
           }
         </span>
       </div>
-      @if (job.company) {
-        <div class="company">
-          <span [class]="facts() ? 'p-location h-card' : ''"
-            ><span [class]="facts() ? 'p-name p-org' : ''">{{ job.company }}</span></span
-          >
-        </div>
-      }
+      <div class="role-line">
+        @if (job.company) {
+          <div class="company">
+            <span [class]="facts() ? 'p-location h-card' : ''"
+              ><span [class]="facts() ? 'p-name p-org' : ''">{{ job.company }}</span></span
+            >
+          </div>
+        }
+        @if (interactive()) {
+          <div class="role-actions">
+            @if (job.fired) {
+              <em>Fired</em>
+            } @else {
+              @if (job.promoted) {
+                <em>Promoted</em>
+              }
+              <button
+                [attr.aria-label]="'Promote Matt at ' + (job.company || job.title)"
+                (click)="action.emit({ type: 'promote', index: $index })"
+              >
+                Promote
+              </button>
+              <span aria-hidden="true">·</span>
+              <button
+                [attr.aria-label]="'Fire Matt at ' + (job.company || job.title)"
+                (click)="action.emit({ type: 'fire', index: $index })"
+              >
+                Fire
+              </button>
+            }
+          </div>
+        }
+      </div>
       @if (job.bullets.length) {
         <ul [class.p-description]="facts()">
           @for (line of job.bullets; track $index) {

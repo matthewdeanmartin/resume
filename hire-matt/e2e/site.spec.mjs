@@ -58,6 +58,7 @@ test('hire, promote, exit interview, undo and reset', async ({ page }) => {
   await page.goto('./');
   const dialog = page.getByRole('dialog');
   const title = page.locator('main h3').first();
+  await button(page, 'Simulator').click();
   await button(page, 'Hire Matt').click();
   await button(dialog, 'Hire Matt').click();
   await expect(dialog).toBeVisible();
@@ -65,14 +66,17 @@ test('hire, promote, exit interview, undo and reset', async ({ page }) => {
   await dialog.getByLabel('Company').fill('Acme');
   await button(dialog, 'Hire Matt').click();
   await expect(title).toHaveText('Software Engineer');
+  await button(page, 'Simulator').click();
   await button(page, 'Promote').click();
   await dialog.getByLabel('New job title').selectOption({ label: 'Technical Lead' });
   await button(dialog, 'Promote Matt').click();
   await expect(title).toHaveText('Technical Lead');
+  await button(page, 'Simulator').click();
   await button(page, 'Fire').click();
   await expect(dialog).toContainText('Exit interview');
-  await dialog.getByLabel('Why am I leaving?').selectOption({ index: 1 });
+  await dialog.getByLabel('Reason for firing').selectOption({ index: 1 });
   await button(dialog, 'Fire Matt').click();
+  await button(page, 'Simulator').click();
   await expect(page.locator('.notice')).toContainText('Thanks for the reference.');
   await expect(button(page, 'Fire')).toBeDisabled();
   await button(page, 'Undo').click();
@@ -83,6 +87,7 @@ test('hire, promote, exit interview, undo and reset', async ({ page }) => {
 
 test('the time machine controls jobs, skills and summary', async ({ page }) => {
   await page.goto('./');
+  await button(page, 'Simulator').click();
   const year = page.getByRole('slider');
   await year.press('Home');
   await expect(page.locator('main article')).toHaveCount(1);
@@ -99,9 +104,11 @@ test('the time machine controls jobs, skills and summary', async ({ page }) => {
 
 test('future jobs and ATS are screen-only, even after a promotion', async ({ page }) => {
   await page.goto('./');
+  await button(page, 'Simulator').click();
   await button(page, 'Promote').click();
   await button(page, 'Promote Matt').click();
   await expect(page.locator('main h3').first()).toHaveText('Senior DevOps Engineer');
+  await button(page, 'Simulator').click();
   await button(page, 'Show future jobs').click();
   const first = page.locator('main article').first();
   await expect(first).toContainText('AI Assistant');
@@ -149,6 +156,7 @@ test('future jobs and ATS are screen-only, even after a promotion', async ({ pag
 test('the clock sets the future year beyond 2027', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2032-06-01T12:00:00Z'));
   await page.goto('./');
+  await button(page, 'Simulator').click();
   await button(page, 'Show future jobs').click();
   await expect(page.locator('main .period').first()).toHaveText('2032 – Current');
 });
@@ -161,8 +169,12 @@ test('mobile, desktop, theme and sharing', async ({ page }) => {
   for (const width of [320, 390, 768, 900, 1024, 1366]) {
     await page.setViewportSize({ width, height: 880 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await expect(page.locator('.controls')).toBeHidden();
+    await expect(page.locator('main article').first()).toBeInViewport();
+    await button(page, 'Simulator').click();
     const buttons = await page.locator('.actions button').all();
     for (const control of buttons) await expect(control).toBeInViewport();
+    await page.keyboard.press('Escape');
   }
   for (const mode of ['light', 'dark']) {
     if (mode === 'dark') await button(page, 'Dark mode').click();
@@ -182,9 +194,33 @@ test('the printed page looks identical before and after changing history', async
   const capture = () => page.screenshot({ fullPage: true, animations: 'disabled' });
   const original = await capture();
   await page.emulateMedia({ media: 'screen' });
+  await button(page, 'Simulator').click();
   await page.getByRole('slider').press('Home');
   await button(page, 'How ATS sees my résumé').click();
   await page.emulateMedia({ media: 'print' });
   const historical = await capture();
   expect(historical.equals(original)).toBe(true);
+});
+test('past roles have independent promotion and firing actions', async ({ page }) => {
+  await page.goto('./');
+  const jobs = page.locator('main article');
+  await expect(jobs.locator('.role-actions')).toHaveCount(resume.jobs.length);
+  const artemis = jobs.nth(1);
+  await artemis.getByRole('button', { name: /Promote/ }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('Artemis Consulting');
+  await dialog.getByLabel('New job title').selectOption({ label: 'Principal Engineer' });
+  await button(dialog, 'Promote Matt').click();
+  await expect(artemis.locator('h3')).toHaveText('Principal Engineer');
+  await artemis.getByRole('button', { name: /Fire/ }).click();
+  await dialog.getByLabel('Reason for firing').selectOption({ index: 2 });
+  await button(dialog, 'Fire Matt').click();
+  await expect(artemis).toContainText('Fired');
+  await expect(artemis.locator('.period')).toHaveText('2019 – 2024');
+  await expect(jobs.first().locator('h3')).toHaveText('DevOps Engineer');
+  await button(page, 'Simulator').click();
+  await button(page, 'Undo').click();
+  await expect(artemis).not.toContainText('Fired');
+  await button(page, 'Reset').click();
+  await expect(artemis.locator('h3')).toHaveText(resume.jobs[1].title);
 });

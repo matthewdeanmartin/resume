@@ -7,6 +7,8 @@ export interface Job {
   end: number | null;
   bullets: string[];
   tools: string[];
+  fired?: boolean;
+  promoted?: boolean;
 }
 
 export const firstYear = resume.jobs.at(-1)!.start;
@@ -49,12 +51,13 @@ export function futureJobs(jobs: Job[], rehired: boolean, clockYear = present): 
     'Turnover meetings as I teach AI to do my old jobs',
     'I click "Y" to approve.',
   ]);
-  return rehired
-    ? hire(assistant, year, 'Slop Code Repair Consultant', '', [
-        'I tell Astra to fix it.',
-        'Code review',
-      ])
-    : assistant;
+  return rehired ? rehire(assistant, year) : assistant;
+}
+export function rehire(jobs: Job[], year: number) {
+  return hire(jobs, year, 'Slop Code Repair Consultant', '', [
+    'I tell Astra to fix it.',
+    'Code review',
+  ]);
 }
 
 export const promotions = [
@@ -79,18 +82,21 @@ export const reasons = [
 
 export type Decision =
   | { type: 'hire'; title: string; company: string }
-  | { type: 'promote'; title: string }
-  | { type: 'fire'; reason: string; reference: boolean };
+  | { type: 'promote'; index?: number; title: string }
+  | { type: 'fire'; index?: number; reason: string; reference: boolean };
 
 export function decide(jobs: Job[], choice: Decision, year: number): Job[] {
-  const [current, ...previous] = jobs;
   switch (choice.type) {
     case 'hire':
       return hire(jobs, year, choice.title, choice.company);
     case 'promote':
-      return [{ ...current, title: choice.title }, ...previous];
+      return jobs.map((job, i) =>
+        i === (choice.index ?? 0) ? { ...job, title: choice.title, promoted: true } : job,
+      );
     case 'fire':
-      return [{ ...current, end: year }, ...previous];
+      return jobs.map((job, i) =>
+        i === (choice.index ?? 0) ? { ...job, end: job.end ?? year, fired: true } : job,
+      );
   }
 }
 

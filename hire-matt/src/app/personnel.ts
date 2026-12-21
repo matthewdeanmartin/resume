@@ -1,4 +1,4 @@
-import { Component, ElementRef, input, output, signal, viewChild } from '@angular/core';
+import { Component, computed, ElementRef, input, output, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { LucideX } from '@lucide/angular';
 import { Decision, Job, promotions, reasons } from './career';
@@ -9,7 +9,9 @@ import { Decision, Job, promotions, reasons } from './career';
   templateUrl: './personnel.html',
 })
 export class Personnel {
-  readonly job = input.required<Job>();
+  readonly jobs = input.required<Job[]>();
+  readonly index = signal(0);
+  readonly job = computed(() => this.jobs()[this.index()] ?? this.jobs()[0]);
   readonly decided = output<Decision>();
   readonly modal = viewChild.required<ElementRef<HTMLDialogElement>>('modal');
   readonly action = signal<Decision['type']>('hire');
@@ -20,7 +22,8 @@ export class Personnel {
   reason = '';
   reference = true;
 
-  open(action: Decision['type']) {
+  open(action: Decision['type'], index = 0) {
+    this.index.set(index);
     this.action.set(action);
     const current = this.job().title;
     const next =
@@ -44,11 +47,16 @@ export class Personnel {
         break;
       case 'promote':
         if (!promotions.includes(title) || title === this.job().title) return;
-        this.decided.emit({ type: 'promote', title });
+        this.decided.emit({ type: 'promote', title, index: this.index() });
         break;
       case 'fire':
         if (!this.reason) return;
-        this.decided.emit({ type: 'fire', reason: this.reason, reference: this.reference });
+        this.decided.emit({
+          type: 'fire',
+          index: this.index(),
+          reason: this.reason,
+          reference: this.reference,
+        });
     }
     this.modal().nativeElement.close();
   }

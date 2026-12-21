@@ -36,6 +36,7 @@ function checkResume(html) {
 test('the public h-resume stays factual during simulations', async ({ request, page }) => {
   checkResume(await (await request.get('./')).text());
   await page.goto('./');
+  await page.getByRole('button', { name: 'Simulator' }).click();
   await page.getByRole('button', { name: 'Show future jobs' }).click();
   await page.getByRole('button', { name: 'Rehire Matt' }).click();
   await page.getByRole('button', { name: 'How ATS sees my résumé' }).click();

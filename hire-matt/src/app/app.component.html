@@ -2,9 +2,6 @@
   <data class="p-name" [value]="resume.name"></data>
   <data class="p-summary" [value]="resume.summary"></data>
   <nav class="tools" aria-label="Résumé tools">
-    <div class="identity">
-      <span class="seal" aria-hidden="true">M</span><span class="eyebrow">Curriculum Vitae</span>
-    </div>
     <div class="downloads">
       <a href="Matthew_Martin.pdf" download aria-label="Download PDF"
         ><svg lucideFileDown></svg>PDF</a
@@ -14,6 +11,9 @@
       >
       <button (click)="print()"><svg lucidePrinter></svg>Print</button>
       <button (click)="sharing.open()"><svg lucideShare2></svg>Share</button>
+      <button popovertarget="simulation" [class.active]="modified()">
+        <svg lucideSlidersHorizontal></svg>Simulator
+      </button>
       <button
         class="icon"
         (click)="dark.set(!dark())"
@@ -71,7 +71,15 @@
       }
     </header>
 
-    <section class="controls" aria-label="Interactive résumé">
+    <section id="simulation" popover="auto" #panel class="controls" aria-label="Interactive résumé">
+      <button
+        class="icon close"
+        popovertarget="simulation"
+        popovertargetaction="hide"
+        aria-label="Close simulator"
+      >
+        <svg lucideX></svg>
+      </button>
       <div class="machine">
         <label for="year"><svg lucideRotateCcwClock></svg>Résumé time machine</label>
         <div class="years">
@@ -97,22 +105,25 @@
         <div class="personnel">
           @if (future()) {
             @if (!rehired()) {
-              <button class="primary" (click)="rehired.set(true)">
+              <button class="primary" (click)="rehire()">
                 <svg lucideUserRoundPlus></svg>Rehire Matt
               </button>
             } @else {
               <span>I’m back.</span>
             }
           } @else {
-            <button class="primary" (click)="personnel.open('hire')">
+            <button class="primary" (click)="panel.hidePopover(); personnel.open('hire')">
               <svg lucideUserRoundPlus></svg>Hire Matt
             </button>
-            <button (click)="personnel.open('promote')" [disabled]="jobs()[0].end !== null">
+            <button
+              (click)="panel.hidePopover(); personnel.open('promote')"
+              [disabled]="jobs()[0].end !== null"
+            >
               <svg lucideChevronsUp></svg>Promote
             </button>
             <button
               class="fire"
-              (click)="personnel.open('fire')"
+              (click)="panel.hidePopover(); personnel.open('fire')"
               [disabled]="jobs()[0].end !== null"
             >
               <svg lucideUserRoundMinus></svg>Fire
@@ -147,7 +158,14 @@
       </div>
     </section>
 
-    <app-experience [facts]="!modified()" [jobs]="jobs()" [redact]="ats()" [year]="year()" />
+    <app-experience
+      [interactive]="true"
+      (action)="personnel.open($event.type, $event.index)"
+      [facts]="!modified()"
+      [jobs]="jobs()"
+      [redact]="ats()"
+      [year]="year()"
+    />
   </main>
 
   @if (modified()) {
@@ -170,5 +188,5 @@
     </nav>
   </footer>
 </div>
-<app-personnel #personnel [job]="jobs()[0]" (decided)="act($event)" />
+<app-personnel #personnel [jobs]="jobs()" (decided)="act($event)" />
 <app-share #sharing />

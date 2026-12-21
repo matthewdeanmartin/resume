@@ -27,7 +27,12 @@
       }
       @case ('promote') {
         <h2 id="action-title">Promote Matt</h2>
-        <p>{{ job().title }} · {{ job().company }}</p>
+        <p>
+          {{ job().title }}
+          @if (job().company) {
+            · {{ job().company }}
+          }
+        </p>
         <label
           >New job title
           <select name="title" [(ngModel)]="title" required>
@@ -41,9 +46,14 @@
       }
       @case ('fire') {
         <h2 id="action-title">Exit interview</h2>
-        <p>{{ job().title }} · {{ job().company }}</p>
+        <p>
+          {{ job().title }}
+          @if (job().company) {
+            · {{ job().company }}
+          }
+        </p>
         <label
-          >Why am I leaving?
+          >Reason for firing
           <select name="reason" [(ngModel)]="reason" required>
             <option value="" disabled>Pick a reason</option>
             @for (option of reasons; track option) {
