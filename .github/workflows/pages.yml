@@ -25,7 +25,7 @@ jobs:
         run: pipx run --spec keepachangelog-manager-fork==6.10.1 kaclm validate
       - name: Verify Actions lockfile
         run: |
-          gh extension install github/gh-actions-lock --pin v0.4.1
+          gh extension install github/gh-actions-lock --pin v0.5.1
           gh actions-lock --verify
         env:
           GH_TOKEN: ${{ github.token }}
@@ -63,7 +63,7 @@ jobs:
       - run: npm run quality
       - name: Stage verified static site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: hire-matt/dist/hire-matt/browser
 

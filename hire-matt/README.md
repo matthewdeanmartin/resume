@@ -53,7 +53,7 @@ The Pages workflow deploys successful builds of `main`. The sitemap lists the ca
 After changing action versions, regenerate and verify the lockfile from the repository root with the GitHub CLI.
 
 ```sh
-gh extension install github/gh-actions-lock --pin v0.4.1
+gh extension install github/gh-actions-lock --pin v0.5.1
 gh actions-lock
 gh actions-lock --verify
 uvx zizmor==1.33.1 --offline .github/workflows
