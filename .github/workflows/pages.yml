@@ -3,7 +3,14 @@ name: Quality gates and Pages
 on:
   push:
     branches: [main]
+    paths: &pages-inputs
+      - 'hire-matt/**'
+      - '!hire-matt/**/*.md'
+      - 'CHANGELOG.md'
+      - 'data/credits.toml'
+      - '.github/workflows/pages.yml'
   pull_request:
+    paths: *pages-inputs
   workflow_dispatch:
 
 permissions:
@@ -61,6 +68,8 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm exec -- playwright install --with-deps chromium --only-shell
       - run: npm run quality
+        env:
+          HIREMATT_ORIGIN: ${{ vars.HIREMATT_ORIGIN }}
       - name: Stage verified static site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5.0.1

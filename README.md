@@ -19,6 +19,28 @@ The personnel decisions stay in your browser until you reload the page. Sharing 
 
 [Changelog](CHANGELOG.md) · [AI credits](data/credits.toml) · [Colophon](https://matthewdeanmartin.github.io/resume/colophon/) · [Contributing](CONTRIBUTING.md)
 
+## Browser console
+
+```js
+matt.help()
+matt.darkMode()
+console.table(matt.jobs())
+matt.skills(2005) // Lookup only
+matt.year(2005) // Change the page
+matt.today()
+matt.promote(0, 'Technical Lead')
+matt.fire(1) // Exit interview
+matt.undo()
+matt.future()
+matt.rehire()
+matt.reset()
+matt.lightMode()
+await matt.markdown()
+matt.download('markdown')
+```
+
+Job numbers start at zero in the order shown on the page. The console and the buttons share the same history. Print, downloads and `matt.resume()` always use my actual résumé.
+
 ## How I made this
 
 I wrote the first version with help from a chatbot in 2024. I had to fix the Angular code and get the thing to compile. In 2026 I got a chatbot to work on the code the first chatbot wrote.
@@ -26,3 +48,9 @@ I wrote the first version with help from a chatbot in 2024. I had to fix the Ang
 The [Angular app](hire-matt/README.md) starts with my Developer and DevOps résumé and can show my other versions. GitHub Actions builds the site, tests it and publishes the prerendered files to GitHub Pages. The old link at `/resume/browser/` redirects to `/resume/`.
 
 The Python fragment merger in `generate.py` is a separate experiment.
+
+## Do more
+
+I put the [Hono application](hirematt/README.md) in `hirematt/`. My original résumé still lives in `hire-matt/`. Apparently I needed both spellings.
+
+You can ask me for a referral or a reference, request an interview or send me a job opening. You can also [try the APIs locally](hirematt/README.md#learn-hono-by-following-a-request) and read the [architecture slides](spec/slides/architecture/index.html).

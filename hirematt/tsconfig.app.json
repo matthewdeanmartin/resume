@@ -1,0 +1,5 @@
+{
+  "extends": "../hire-matt/tsconfig.json",
+  "files": ["src/main.ts"],
+  "include": []
+}

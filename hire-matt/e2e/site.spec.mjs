@@ -267,3 +267,16 @@ test('past roles have independent promotion and firing actions', async ({ page }
   await button(page, 'Reset').click();
   await expect(artemis.locator('h3')).toHaveText(resume.jobs[1].title);
 });
+
+test('only an explicit request leaves the static résumé', async ({ page }) => {
+  const calls = [];
+  page.on('request', (req) => {
+    if (new URL(req.url()).port === '8787') calls.push(req.url());
+  });
+  await page.route('http://localhost:8787/**', (route) => route.fulfill({ body: 'Guest' }));
+  await page.goto('./');
+  await button(page, 'Do more').click();
+  expect(calls).toEqual([]);
+  await page.getByRole('button', { name: /Ask for a referral/ }).click();
+  await expect(page).toHaveURL('http://localhost:8787/?intent=referral');
+});

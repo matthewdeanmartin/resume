@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.angular/
+dist/
+.dev.vars*
+.env*
+test-results/
+playwright-report/
+seed.sql
+wrangler.production.json

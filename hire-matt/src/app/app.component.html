@@ -15,11 +15,27 @@
       <a [href]="edition().docx" download aria-label="Download Word"
         ><svg lucideFileText></svg>Word</a
       >
+      <a href="resume.md" download="Matthew_Martin.md" aria-label="Download Markdown"
+        ><svg lucideFileText></svg><span class="long-format">Markdown</span
+        ><span class="short-format">MD</span></a
+      >
       <button (click)="print()"><svg lucidePrinter></svg>Print</button>
       <button (click)="sharing.open()"><svg lucideShare2></svg>Share</button>
       <button popovertarget="simulation" [class.active]="modified()">
         <svg lucideSlidersHorizontal></svg>Simulator
       </button>
+      <button popovertarget="requests" aria-label="Do more">
+        <span class="long-format">Do more ▾</span><span class="short-format">•••</span>
+      </button>
+      <div id="requests" popover>
+        @for (item of requestLinks; track item[0]) {
+          <button (click)="openRequest(item[0], item[1])">{{ item[1] }} ↗</button>
+        }
+        @if (fallback()) {
+          <p>{{ fallback() }}</p>
+          <a [href]="resume.profiles.LinkedIn" rel="noreferrer">Message Matt on LinkedIn ↗</a>
+        }
+      </div>
       <button
         class="icon"
         (click)="dark.set(!dark())"
@@ -190,7 +206,7 @@
       <a href="changelog/">Changelog</a>
       <a href="ai/">AI credits</a>
       <a href="colophon/">Colophon</a>
-      <a href="resume.md">Plain text</a>
+      <a href="resume.md">Markdown</a>
       <a href="atom.xml">Atom</a>
     </nav>
   </footer>

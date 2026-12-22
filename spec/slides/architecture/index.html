@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hire Matt — Architecture proposal</title>
+<link rel="stylesheet" href="vendor/reveal.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<main class="reveal">
+<div class="slides">
+<section data-topic="Architecture proposal">
+  <div class="grid cover">
+    <div>
+      <h1>Hire Matt</h1>
+      <p class="lead">I’m starting a professional network.<br>I already have the first member.</p>
+      <p class="line">Matthew Martin &nbsp; / &nbsp; Generic Techie</p>
+    </div>
+    <div class="sheet" aria-hidden="true">
+      <span class="label">Member № 0001</span>
+      <h3>Matthew Martin</h3>
+      <i></i><i></i><i></i><br><i></i><i></i><i></i>
+    </div>
+  </div>
+</section>
+
+<section data-topic="Front door">
+  <h2>What did you have in mind?</h2>
+  <div class="bar"><span>PDF &nbsp; Word &nbsp; Markdown &nbsp; Print &nbsp; Share</span><span>Simulator &nbsp; • &nbsp; Do more ↗</span></div>
+  <div class="grid">
+    <div><span class="label">Opportunities</span>
+      <div class="row">I have a job for Matt.</div>
+      <div class="row">I’d like to interview Matt.</div>
+      <div class="row">I know Matt. Can I get a referral to Booz Allen?</div>
+    </div>
+    <div><span class="label">Explore</span>
+      <div class="row">I’m looking for a particular skill.</div>
+      <div class="row">I’d like to see the long version.</div>
+      <div class="row">I’m here to play with the API.</div>
+    </div>
+  </div>
+  <p class="line small">As of January 1, 2027, I’m only open to internal opportunities at Booz Allen.</p>
+</section>
+
+<section class="dark" data-topic="Traffic boundary">
+  <h2>What happens if nobody clicks?</h2>
+  <div class="grid">
+    <div><div class="big">0</div><p class="lead">Worker requests from the résumé.</p></div>
+    <div><span class="label">GitHub Pages</span><p>Angular, downloads, print, simulator and console all work on their own.</p>
+      <p>No sign-in check, API call, remote asset or app prefetch.</p></div>
+  </div>
+  <div class="flow"><div>Static résumé</div>→<div class="filled">Do more ↗</div>→<div>App + API</div>→<div>Cloudflare D1</div></div>
+  <p class="small">Playwright checks the network log. The résumé still works with the app origin blocked.</p>
+</section>
+
+<section data-topic="Opportunity requests">
+  <h2>Who’s referring whom?</h2>
+  <div class="grid thirds">
+    <div><span class="label">01 / Send a job</span><h3>For me</h3><p>Send me the public posting and a link to your profile. Tell me how we know each other.</p></div>
+    <div><span class="label">02 / Interview</span><h3>Also for me</h3><p>Pick an interview type and a posting. We can work out a time on the network we already use.</p></div>
+    <div><span class="label">03 / Ask for a referral</span><h3>For you</h3><p>Do I know you? Send me the Booz Allen opening. I’ll see if I can make a referral.</p></div>
+  </div>
+  <p class="line small">Apply my availability rule to incoming jobs and interviews. I review referral requests myself. This app has no connection to Booz Allen’s hiring systems.</p>
+</section>
+
+<section data-topic="Private dashboard">
+  <h2>Where did my request go?</h2>
+  <div class="bar"><span>My requests &nbsp; / &nbsp; Sample data</span><span>New request +</span></div>
+  <div class="row"><b>Referral</b><span>Opening 104</span><span>Submitted</span><u>Edit</u></div>
+  <div class="row"><b>Interview</b><span>Opening 218</span><span>In review</span><u>Withdraw</u></div>
+  <div class="row"><b>Job lead</b><span>Opening 306</span><span>Reviewed</span><u>Delete</u></div>
+  <div class="grid line">
+    <p><strong>You</strong> can create, read, edit and delete your own requests.</p>
+    <p><strong>I</strong> can review incoming requests, change their status and record a referral.</p>
+  </div>
+</section>
+
+<section data-topic="Identity & privacy">
+  <h2>I don’t need your phone number.</h2>
+  <div class="row"><b>Sign in</b><span>Passkey, random account ID and a second passkey or recovery code. A profile link stays unverified.</span></div>
+  <div class="row"><b>Keep it short</b><span>Public profile and job links, structured choices, status and dates. No email, uploads or free-form biography.</span></div>
+  <div class="row"><b>Keep it private</b><span>Check ownership on every request. Limit submissions and validate Turnstile tokens on the server.</span></div>
+  <div class="row"><b>Let it go</b><span>Account deletion and a proposed 90-day limit on inactive requests. Document the backup recovery window.</span></div>
+</section>
+
+<section class="dark" data-topic="Publication">
+  <h2>I already wrote the long version.</h2>
+  <div class="grid">
+    <div><div class="big">51</div><span class="label">Complete résumé</span></div>
+    <div><div class="big">17</div><span class="label">Generic Techie</span></div>
+  </div>
+  <p class="small">Numbered paragraphs in the two Word files. Some lists cover more than work experience.</p>
+  <div class="flow"><div>Long-form source</div>→<div>Import + validate</div>→<div>Review public text</div>→<div class="filled">Publish</div></div>
+  <p class="small">Trace the generator first. Keep Generic Techie as the default while I review the extra material.</p>
+</section>
+
+<section data-topic="Publication">
+  <h2>Write a bullet once. Use it again.</h2>
+  <div class="grid">
+    <div><span class="label">Illustrative record</span>
+<pre>{
+  "id": "bullet-042",
+  "job": "job-007",
+  "text": "…",
+  "skills": ["Python", "AWS"],
+  "variants": ["generic-techie",
+               "python-developer"],
+  "public": true
+}</pre></div>
+    <div><dl>
+      <dt>Stable identity</dt><dd>Keep the same ID when the wording changes. Validate job links, dates and duplicate entries.</dd>
+      <dt>Static release</dt><dd>Check the Generic Techie snapshot against the Word and PDF downloads.</dd>
+      <dt>Dynamic release</dt><dd>Publish approved bullets and skill links to D1. Keep my original wording in every version.</dd>
+    </dl></div>
+  </div>
+</section>
+
+<section data-topic="Recruiter tools">
+  <h2>Which two pages would you like?</h2>
+  <div class="grid">
+    <div><div class="bar">Build a résumé <span>↓</span></div>
+      <div class="row"><b>Role</b><span>Python developer</span></div>
+      <div class="row"><b>Skills</b><span>Python, AWS, SQL</span></div>
+      <div class="row"><b>When</b><span>Last 10 years</span></div>
+      <div class="row"><b>Length</b><span>1 &nbsp; / &nbsp; <strong>2 pages</strong> &nbsp; / &nbsp; All</span></div>
+    </div>
+    <div><span class="label">Selection</span><p>Rank the approved bullets by relevance. Keep the jobs in chronological order and show where each match came from.</p>
+    <span class="label">Export</span><p>HTML, Markdown and JSON. Print to PDF with a page target. Keep the original Word and PDF downloads.</p></div>
+  </div>
+</section>
+
+<section data-topic="Recruiter tools">
+  <h2>Where did I actually use Python?</h2>
+  <div class="row"><b>Match a posting</b><span>Compare keywords in the browser. An unpublished job description stays on the recruiter’s computer.</span></div>
+  <div class="row"><b>Show the evidence</b><span>Link each skill to my original bullets, jobs and dates. Count overlapping periods only once.</span></div>
+  <div class="row"><b>Find gaps</b><span>“I didn’t put that on my résumé” and “I’ve never done that” are two different things.</span></div>
+  <div class="row"><b>Prepare an interview</b><span>Compare versions, save a local shortlist and pick questions from a curated list. Check my availability.</span></div>
+</section>
+<section class="dark" data-topic="Service layer">
+  <h2>Three ways to ask. One answer.</h2>
+  <div class="flow"><div>REST / Hono</div><div>GraphQL / Yoga</div><div>MCP / SDK</div></div>
+  <div class="bar"><span>↓ &nbsp; TypeScript Worker</span><span>Validation · Authorization · Shared services &nbsp; ↓</span></div>
+  <div class="grid">
+    <div><h3>Public D1</h3><p>Jobs, bullets, skills, education, projects, variants and versions.</p><p class="small">Rebuild from reviewed source.</p></div>
+    <div><h3>Private D1</h3><p>Accounts, credentials, sessions, requests, simulations and events.</p><p class="small">Migrate separately from résumé updates.</p></div>
+  </div>
+</section>
+
+<section data-topic="Developer playground">
+  <h2>Ask for exactly what you want.</h2>
+<pre>GET /v1/matt/employment?technology=Python&amp;sort=-startDate
+GET /v1/matt/resumes/generic-techie?asOf=2012-01-01
+Accept: text/markdown</pre>
+  <div class="grid thirds small">
+    <div><span class="label">Discover</span>Start at <code>/v1/</code>. Follow HAL links to jobs, skills, evidence, projects and availability.</div>
+    <div><span class="label">Choose</span>Filter, sort and paginate. Negotiate JSON, HTML or Markdown. Link to fixed downloads.</div>
+    <div><span class="label">Test</span>OpenAPI 3.1 explorer, ETags, conditional requests, HEAD, OPTIONS and Problem Details.</div>
+  </div>
+</section>
+
+<section data-topic="Developer playground">
+  <h2>Yes, you can fire me with curl.</h2>
+  <div class="grid">
+    <div><span class="label">Temporary career</span>
+<pre>POST   /v1/simulations
+201 Created
+Location: /v1/simulations/abc
+
+PATCH  /v1/simulations/abc/jobs/1
+DELETE /v1/simulations/abc/jobs/1</pre>
+      <p class="small">Hire, promote, fire, conduct an exit interview and inspect the history. Expire the simulation.</p></div>
+    <div><span class="label">Actual requests · sign-in required</span>
+<pre>POST   /v1/requests
+GET    /v1/requests
+GET    /v1/requests/123
+PATCH  /v1/requests/123
+DELETE /v1/requests/123</pre>
+      <p class="small">A simulated firing leaves my factual résumé and everybody’s real requests alone.</p></div>
+  </div>
+</section>
+
+<section data-topic="Developer playground">
+  <h2>Same evidence, two more ways in.</h2>
+  <div class="grid">
+    <div><span class="label">GraphQL · /graphql</span>
+<pre>query {
+  matt {
+    employment(technology: "SQL") {
+      employer
+      bullets { text }
+    }
+  }
+}</pre>
+    <p class="small">Cap query cost. Check mutation permissions.</p></div>
+    <div><span class="label">Model Context Protocol · /mcp</span>
+    <p class="lead">“Where has Matt replaced a legacy application?”</p>
+<pre>find_skill_evidence
+get_employment_history
+calculate_experience
+generate_resume</pre>
+    <p class="small">Read-only tools for approved evidence only.</p></div>
+  </div>
+</section>
+
+<section data-topic="Web standards">
+  <h2>How would the web find me?</h2>
+  <div class="row"><b>Identity</b><span>Microformats2, JSON-LD, vCard, WebFinger and IndieAuth. Check which host controls discovery paths.</span></div>
+  <div class="row"><b>Publishing</b><span>Atom, JSON Feed, Webmention, iCalendar anniversaries and embeddable SVG badges.</span></div>
+  <div class="row"><b>Discovery</b><span>Permanent links, HTTP Link headers, sitemap, JSON Resume, humans.txt, llms.txt, OpenAPI and MCP.</span></div>
+  <div class="row"><b>Installation</b><span>Web app manifest for the application. Inventory what the résumé already publishes before adding endpoints.</span></div>
+</section>
+
+<section class="dark" data-topic="Operating budget">
+  <h2>Cheap, cheap, cheap.</h2>
+  <div class="grid">
+    <div><div class="big">$0</div><p class="lead">Monthly infrastructure target</p>
+      <p class="small">500 visitors × 20 calls = 10,000 requests a day. At 50 rows read per call, that’s 500,000 rows a day.</p></div>
+    <div class="small"><span class="label">Cloudflare Free · planning limits</span>
+      <div class="row">Worker requests <strong>100,000 / day</strong></div>
+      <div class="row">CPU time <strong>10 ms / request</strong></div>
+      <div class="row">D1 reads <strong>5M rows / day</strong></div>
+      <div class="row">D1 writes <strong>100K rows / day</strong></div>
+      <div class="row">D1 storage <strong>5 GB total</strong></div>
+    </div>
+  </div>
+  <p class="line small">Illustrative traffic only. Benchmark GraphQL and MCP. Check <a href="https://developers.cloudflare.com/workers/platform/limits/">Workers limits</a> and <a href="https://developers.cloudflare.com/d1/platform/pricing/">D1 pricing</a> before launch.</p>
+</section>
+
+<section data-topic="Cost controls">
+  <h2>What if the bots like my résumé?</h2>
+  <div class="row"><b>Public reads</b><span>Cache common responses. Index the queries, cap result sizes and rate-limit API clients. No arbitrary SQL endpoint.</span></div>
+  <div class="row"><b>Writes</b><span>Check permissions, verify submissions, cap active simulations and expire abandoned records.</span></div>
+  <div class="row"><b>Recurring costs</b><span>Skip paid AI, email delivery, SMS, file hosting and background polling. Keep downloads on GitHub Pages.</span></div>
+  <div class="row"><b>Quota exhausted</b><span>Let the application be temporarily unavailable. The static résumé and its simulator continue to work.</span></div>
+</section>
+
+<section data-topic="Local development">
+  <h2>Can I run it on my laptop?</h2>
+  <div class="grid">
+    <div><span class="label">Proposed commands</span>
+<pre>make setup
+make migrate
+make seed
+make dev
+make test
+make check
+make reset-local</pre>
+    <p class="small">Use synthetic profiles and requests. Keep production credentials out of local development.</p></div>
+    <div><span class="label">Local services</span>
+      <div class="row"><b>4200</b><span>Static résumé</span></div>
+      <div class="row"><b>4201</b><span>Angular app + API proxy</span></div>
+      <div class="row"><b>8787</b><span>Wrangler + local D1</span></div>
+      <p class="small"><a href="https://developers.cloudflare.com/d1/best-practices/local-development/">Local migrations</a>, Workers Vitest, Playwright, virtual passkeys, <a href="https://developers.cloudflare.com/turnstile/troubleshooting/testing/">Turnstile test keys</a> and <a href="https://modelcontextprotocol.io/docs/tools/inspector">MCP Inspector</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="small" data-topic="Delivery plan">
+  <h2>What gets built first?</h2>
+  <div class="row"><b>0–1 &nbsp; Foundation</b><span>Privacy, costs, local Worker, D1 migrations, fixtures and tests.</span></div>
+  <div class="row"><b>2–3 &nbsp; Publication</b><span>Trace the long résumé, review the import, publish to local D1 and exercise REST, HAL and OpenAPI.</span></div>
+  <div class="row"><b>4–5 &nbsp; Exploration</b><span>Do more, recruiter tools, GraphQL, MCP and web discovery. Demonstrate the entire public flow locally.</span></div>
+  <div class="row"><b>6–8 &nbsp; Accounts</b><span>Passkeys, authorization, private requests, my dashboard and persistent simulations.</span></div>
+  <div class="row"><b>9 &nbsp; Release</b><span>Accessibility, abuse tests, CPU budgets and live checks.</span></div>
+</section>
+
+<section data-topic="Release criteria">
+  <h2>How do I know it works?</h2>
+  <div class="grid">
+    <div><h3>Before every release</h3>
+      <div class="row">My résumé makes zero calls to the app.</div>
+      <div class="row">Three APIs agree on the same evidence.</div>
+      <div class="row">One account can’t read another’s requests.</div>
+      <div class="row">Refreshing my résumé preserves referrals.</div>
+    </div>
+    <div><h3>On the deployed site</h3>
+      <div class="row">Test routing, cookies and real passkeys.</div>
+      <div class="row">Verify abuse controls and CPU budgets.</div>
+      <div class="row">Check keyboard access, print and mobile.</div>
+      <div class="row">Roll back the app independently.</div>
+    </div>
+  </div>
+  <p class="line small">Committed npm locks, pinned GitHub Actions, migration checks and API contract tests.</p>
+</section>
+
+<section class="dark" data-topic="Network statistics">
+  <h2>People you may know</h2>
+  <div class="grid">
+    <div><div class="big">1</div><p class="lead">Matthew Martin</p><span class="label">Generic Techie</span></div>
+    <div><div class="row">People you can hire <strong>1</strong></div>
+      <div class="row">People you can promote <strong>1</strong></div>
+      <div class="row">People you can fire <strong>1</strong></div>
+      <div class="row">People maintaining this site <strong>1</strong></div>
+    </div>
+  </div>
+  <p class="line lead">I think I know everybody on here.</p>
+</section>
+</div>
+</main>
+<script src="vendor/reveal.js"></script>
+<script>
+  const slides = document.querySelectorAll('.slides section');
+  slides.forEach((slide, i) => {
+    if (slide.classList.contains('dark')) slide.dataset.backgroundColor = '#191919';
+    const header = document.createElement('header');
+    header.innerHTML = '<span>Hire Matt &nbsp; / &nbsp; Architecture</span><span>' + slide.dataset.topic + '</span>';
+    slide.prepend(header);
+    const footer = document.createElement('footer');
+    footer.innerHTML = '<span>' + (i ? 'Matthew Martin · Proposal' : '← → Navigate &nbsp; / &nbsp; Esc Overview') +
+      '</span><span>' + String(i+1).padStart(2,'0') + ' / ' + slides.length + '</span>';
+    slide.append(footer);
+  });
+  Reveal.initialize({width:1280, height:720, margin:0.04, scrollActivationWidth:null, center:false, hash:true,
+    transition:'none', backgroundTransition:'none', controls:false, progress:true});
+</script>
+</body>
+</html>

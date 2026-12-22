@@ -1,0 +1,15 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE accounts(id TEXT PRIMARY KEY);
+CREATE TABLE keys(id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES accounts ON DELETE CASCADE, public_key TEXT NOT NULL, counter INTEGER NOT NULL);
+CREATE INDEX keys_owner ON keys(owner);
+CREATE TABLE sessions(id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES accounts ON DELETE CASCADE, expires INTEGER NOT NULL);
+CREATE INDEX sessions_owner ON sessions(owner);
+CREATE TABLE challenges(id TEXT PRIMARY KEY, challenge TEXT NOT NULL, action TEXT NOT NULL, owner TEXT, expires INTEGER NOT NULL);
+CREATE TABLE requests(id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES accounts ON DELETE CASCADE, details TEXT NOT NULL, status TEXT NOT NULL, updated INTEGER NOT NULL);
+CREATE INDEX by_owner ON requests(owner,updated);
+CREATE INDEX by_date ON requests(updated);
+CREATE TABLE simulations(id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES accounts ON DELETE CASCADE, history TEXT NOT NULL, expires INTEGER NOT NULL);
+CREATE INDEX simulations_owner ON simulations(owner);
+CREATE INDEX simulations_expire ON simulations(expires);
+CREATE INDEX sessions_expire ON sessions(expires);
+CREATE INDEX challenges_expire ON challenges(expires);

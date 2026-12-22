@@ -1,0 +1,317 @@
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="/">Hire Matt</a>
+    <button (click)="go('home')">Opportunities</button>
+    <button (click)="go('explore')">Experience</button>
+    <button (click)="go('developers')">Developers</button>
+    <button (click)="go('requests')">
+      {{ account ? "My requests" : "Sign in" }}
+    </button>
+  </nav>
+</header>
+<main>
+  @if (page === "home") {
+    <div class="eyebrow">Matthew Martin / Generic Techie</div>
+    <h1>What did you have in mind?</h1>
+    <p>{{ availability }}</p>
+    <div class="options">
+      @for (k of kinds; track k) {
+        <button (click)="go(k)">{{ intents[k] }} <span>↗</span></button>
+      }
+      <button (click)="go('explore')">Read the long version <span>↗</span></button>
+      <button (click)="go('developers')">Try the API <span>↗</span></button>
+    </div>
+  }
+  @if (page === "request") {
+    <div class="eyebrow">
+      {{ account ? "My account" : "Guest" }} / {{ edit ? "Edit request" : "New request" }}
+    </div>
+    <h1>{{ intents[draft.kind] }}</h1>
+    @if (draft.kind === "referral") {
+      <p>Do I know you? Send me the Booz Allen opening. I’ll see if I can make a referral.</p>
+    } @else if (draft.kind === "reference") {
+      <p>Did we work together? Let me know where you’re applying.</p>
+    } @else {
+      <p>{{ availability }}</p>
+    }
+    <div class="split">
+      <form (ngSubmit)="save()" ngNativeValidate>
+        <label
+          >Your public profile<input
+            type="url"
+            name="profile"
+            required
+            [(ngModel)]="draft.profile"
+            maxlength="160"
+            placeholder="https://github.com/username"
+        /></label>
+        <small
+          >LinkedIn, GitHub, Bluesky or mastodon.social. Public links only, without tracking
+          parameters.</small
+        >
+        <label
+          >Public job posting {{ draft.kind === "reference" ? "(optional)" : ""
+          }}<input
+            type="url"
+            name="posting"
+            [required]="draft.kind !== 'reference'"
+            [(ngModel)]="draft.posting"
+            maxlength="400"
+            placeholder="https://careers.boozallen.com/jobs/…"
+        /></label>
+        <label
+          >How do we know each other?<select
+            name="relationship"
+            required
+            [(ngModel)]="draft.relationship"
+          >
+            <option value="">Choose one</option>
+            @for (r of relationships; track r) {
+              <option>{{ r }}</option>
+            }
+          </select></label
+        >
+        @if (draft.kind === "interview") {
+          <label
+            >Interview type<select required name="interview" [(ngModel)]="draft.interview">
+              <option value="">Choose one</option>
+              @for (r of interviews; track r) {
+                <option>{{ r }}</option>
+              }
+            </select></label
+          >
+        }
+        <button class="solid" [disabled]="busy">
+          {{ account ? (edit ? "Save changes" : "Submit request") : "Continue to sign in" }}
+          →
+        </button>
+      </form>
+      <aside>
+        <h2>Prefer LinkedIn?</h2>
+        <p>Copy a draft and send it to me privately. You don’t need an account here.</p>
+        <button class="link" (click)="copy()">Copy message</button> ·
+        <a href="https://www.linkedin.com/in/matthewdeanmartin/" target="_blank" rel="noreferrer"
+          >Open LinkedIn ↗</a
+        >
+        <hr />
+        <small
+          >I’m the only reviewer. A public profile link doesn’t verify your identity. I remove
+          inactive requests after 90 days. Deleted records may remain in recovery backups for seven
+          days. This is my personal site.</small
+        >
+      </aside>
+    </div>
+  }
+  @if (page === "requests" && account) {
+    <div class="eyebrow">Account / {{ account.id }}</div>
+    <h1>{{ admin ? "My inbox" : "My requests" }}</h1>
+    @if (account.admin) {
+      <button class="link" (click)="runRefresh()">
+        {{ admin ? "View my requests" : "Review inbox" }}
+      </button>
+      @if (admin) {
+        · <a href="/v1/admin/mentions">Unverified mentions</a>
+      }
+    }
+    @for (r of requests; track r.id) {
+      <article>
+        <div class="eyebrow">{{ r.status }} · {{ r.relationship }} {{ r.interview }}</div>
+        <h2>{{ intents[r.kind] }}</h2>
+        <p>
+          <a [href]="r.profile" rel="noreferrer" target="_blank">{{ r.profile }}</a>
+        </p>
+        @if (r.posting) {
+          <p>
+            <a [href]="r.posting" rel="noreferrer" target="_blank">{{ r.posting }}</a>
+          </p>
+        }
+        <div class="actions">
+          @if (admin) {
+            @if (r.status !== "Withdrawn") {
+              @for (s of statuses; track s) {
+                <button (click)="update(r.id, s)">
+                  {{ s }}
+                </button>
+              }
+            }
+          } @else {
+            @if (r.status !== "Withdrawn") {
+              <button (click)="change(r)">Edit</button
+              ><button (click)="update(r.id, 'Withdrawn')">Withdraw</button>
+            }
+            <button (click)="update(r.id)">Delete</button>
+          }
+        </div>
+      </article>
+    } @empty {
+      <p>No requests yet.</p>
+    }
+    <div class="actions">
+      <button (click)="auth('add')">Add a backup passkey</button
+      ><button (click)="logout()">Sign out</button
+      ><button (click)="logout(true)">Delete account</button>
+    </div>
+  }
+  @if (login) {
+    <section class="login" tabindex="-1" aria-label="Sign in">
+      <h2>Sign in with a passkey</h2>
+      <p>
+        {{
+          pending === "submit"
+            ? "Your draft stays here. I won’t receive it until you submit it."
+            : "You can manage your requests here."
+        }}
+      </p>
+      <div class="actions">
+        <button class="solid" [disabled]="busy" (click)="auth('login')">Use a passkey</button
+        ><button [disabled]="busy" (click)="auth('register')">Create a passkey</button>
+        <button [disabled]="busy" (click)="cancel()">Cancel</button>
+      </div>
+      <small
+        >No email or password. Add a backup passkey in My requests. I can’t restore access if you
+        lose all your passkeys.</small
+      >
+    </section>
+  }
+  @if (page === "explore") {
+    <div class="no-print">
+      <div class="eyebrow">Matthew Martin / Experience</div>
+      <h1>The long version</h1>
+      <div class="filters">
+        <label
+          >Technology<input
+            type="search"
+            list="skills"
+            [(ngModel)]="term"
+            placeholder="All technologies"
+        /></label>
+        <datalist id="skills">
+          @for (k of keywords; track k) {
+            <option [value]="k"></option>
+          }
+        </datalist>
+        <label>Since<input type="number" min="1998" [max]="asOf()" [(ngModel)]="from" /></label>
+        <label>As of<input type="number" [min]="from()" [max]="today" [(ngModel)]="asOf" /></label>
+        <label
+          >Length<select [(ngModel)]="count">
+            <option [ngValue]="0">Everything</option>
+            <option [ngValue]="6">Short · 6 bullets</option>
+            <option [ngValue]="14">Medium · 14 bullets</option>
+          </select></label
+        >
+      </div>
+      <details>
+        <summary>Match a job description</summary>
+        <p>
+          Paste the job description here. It stays in your browser. I’ll put the closest matches
+          first in each job.
+        </p>
+        <textarea aria-label="Job description" [(ngModel)]="posting"></textarea>
+        <p>Keywords · {{ found().join(", ") || "—" }}</p>
+        <p>No documented match · {{ gaps().join(", ") || "—" }}</p>
+        @for (k of found().slice(0, 4); track k) {
+          <button class="link" (click)="term.set(k)">Where did you use {{ k }}?</button>
+        }
+      </details>
+      <details>
+        <summary>Compare versions and plan an interview</summary>
+        <p>
+          <button class="link" (click)="versions()">
+            {{ compare() ? "Hide" : "Compare the complete résumé with Generic Techie" }}
+          </button>
+        </p>
+        @if (compare()) {
+          <p>
+            {{ extras().length }} bullets in the long version don’t appear verbatim in Generic
+            Techie.
+          </p>
+          <ul>
+            @for (b of extras(); track b.id) {
+              <li>{{ b.text }}</li>
+            }
+          </ul>
+        }
+        <h2>Questions you could ask me</h2>
+        @for (j of results().slice(0, 3); track j.id) {
+          <p>
+            What did you use {{ term() || j.tools[0] }} for at {{ j.company }}? What would you
+            change if you did that project today?
+          </p>
+        }
+      </details>
+      <div class="actions">
+        <button (click)="onlySaved.set(!onlySaved())">
+          {{ onlySaved() ? "Show all" : "Shortlist (" + shortlist().length + ")" }}
+        </button>
+        <button (click)="download(false)">Markdown</button
+        ><button (click)="download(true)">JSON</button
+        ><button (click)="print()">Print / PDF</button>
+      </div>
+      <p>
+        {{ results().length }} roles · {{ calendar() }} distinct calendar years before shortening.
+        Dates apply to roles, not individual skills.
+      </p>
+    </div>
+    <h1 class="print">Matthew Martin</h1>
+    @for (j of results(); track j.id) {
+      <article>
+        <div class="eyebrow">{{ j.company }} / {{ j.start }} – {{ j.end ?? asOf() }}</div>
+        <h2>{{ j.title }}</h2>
+        @if (j.showTools) {
+          <p>Role technologies · {{ j.tools.join(", ") }}</p>
+        }
+        <ul>
+          @for (b of j.bullets; track b.id) {
+            <li>
+              {{ b.text }}
+              <button
+                class="link"
+                (click)="toggle(b.id)"
+                [attr.aria-pressed]="shortlist().includes(b.id)"
+              >
+                {{ shortlist().includes(b.id) ? "Remove" : "Save" }}
+              </button>
+            </li>
+          }
+        </ul>
+      </article>
+    } @empty {
+      <p>{{ busy ? "Loading…" : "No matching bullets." }}</p>
+    }
+  }
+  @if (page === "developers") {
+    <div class="eyebrow">Developer tools / <a href="/openapi.json">OpenAPI ↗</a></div>
+    <h1>Ask me anything.</h1>
+    <div class="actions">
+      @for (name of ["REST", "GraphQL", "MCP"]; track name) {
+        <button (click)="example(name)" [attr.aria-pressed]="protocol === name">
+          {{ name }}
+        </button>
+      }
+    </div>
+    <label
+      >{{
+        protocol === "REST"
+          ? "GET"
+          : protocol === "GraphQL"
+            ? "POST /graphql"
+            : "POST
+    /mcp"
+      }}<textarea [(ngModel)]="query" spellcheck="false"></textarea>
+    </label>
+    <button class="solid" (click)="execute()" [disabled]="busy">Run {{ protocol }} →</button>
+    @if (output) {
+      <pre>{{ output }}</pre>
+    }
+    <div class="actions">
+      <a href="/resume.json">JSON Resume</a><a href="/feed.json">JSON Feed</a
+      ><a href="/career.ics">Annual retrospective</a><a href="/badges/experience.svg">Badge</a>
+    </div>
+  }
+  <div id="verify"></div>
+  <p role="status">{{ busy ? "Working…" : message }}</p>
+</main>
+<footer>
+  <a href="https://matthewdeanmartin.github.io/resume/">← Matthew Martin’s résumé</a
+  ><span>Hire Matt · Personal project</span>
+</footer>

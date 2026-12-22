@@ -18,7 +18,14 @@ for (const family of ['eb-garamond', 'source-sans-3']) {
 }
 await save('licenses.txt', licenses.join('\n\n'));
 
-const index = dev ? '' : await readFile(file('index.html'), 'utf8');
+let index = dev ? '' : await readFile(file('index.html'), 'utf8');
+if (!dev && process.env.HIREMATT_ORIGIN) {
+  const origin = new URL(process.env.HIREMATT_ORIGIN);
+  if (origin.protocol !== 'https:' || origin.origin !== process.env.HIREMATT_ORIGIN) {
+    throw Error('HIREMATT_ORIGIN must be an HTTPS origin without a trailing slash');
+  }
+  index = index.replace('</head>', '<meta name="hirematt" content="' + origin.origin + '"></head>');
+}
 if (
   !dev &&
   (!index.includes(defaultJobs[0].bullets[0]) || !index.includes('<base href="/resume/">'))

@@ -1,0 +1,359 @@
+[
+  {
+    "title": "DevOps Engineer",
+    "company": "Booz Allen",
+    "start": 2025,
+    "end": null,
+    "tools": [
+      "CloudFormation",
+      "Docker",
+      "AWS Lambda"
+    ],
+    "bullets": [
+      {
+        "id": "booz-allen-2025.1",
+        "text": "Wrote TypeScript CDK to deploy AWS Cloud infrastructure for a payments application."
+      },
+      {
+        "id": "booz-allen-2025.2",
+        "text": "Maintained GitLab pipelines for automated deployment using Bash, YAML and Docker. My pipelines ran unattended and caught code quality problems early."
+      },
+      {
+        "id": "booz-allen-2025.3",
+        "text": "Created and maintained deployment pipelines in GitLab to comply with the organization’s change controls. Established and implemented quality gates to shift-left problem detection to earlier in the development lifecycle."
+      },
+      {
+        "id": "booz-allen-2025.4",
+        "text": "Wrote GitLab pipelines to integrate Angular, Java, Python, PostgreSQL applications with AWS cloud services and deployed them to ECS."
+      },
+      {
+        "id": "booz-allen-2025.5",
+        "text": "Wrote infrastructure as code for a federal financial institution using TypeScript CDK, GitLab, Bash, including unit, integration and snapshot tests. Tests found unexpected changes, bugs, and security issues."
+      },
+      {
+        "id": "booz-allen-2025.6",
+        "text": "Wrote serverless parts of a data transfer application with Lambda compute orchestrated with EventBridge and SQS queues."
+      },
+      {
+        "id": "booz-allen-2025.7",
+        "text": "Worked with the client to architect AWS serverless application. Developed it using Python Lambdas, SQS, SNS, S3, EventBridge, DynamoDB. Features chosen to guarantee run to completion, with retries and failure alerts."
+      },
+      {
+        "id": "booz-allen-2025.8",
+        "text": "Supported a CloudWatch Alerts application which alerted the Site Reliability team of issues. Wrote scripts to support site reliability run books for event remediation, for payment failures or accounting file transmission failures."
+      },
+      {
+        "id": "booz-allen-2025.9",
+        "text": "Handwrote code in an environment that banned LLM code generation until recently."
+      },
+      {
+        "id": "booz-allen-2025.10",
+        "text": "Used Claude Code and Duo for AI coding in a variety of workflows to deliver much more code without a reduction in quality."
+      },
+      {
+        "id": "booz-allen-2025.11",
+        "text": "Responsible for ongoing cybersecurity scanning and response for the team’s applications."
+      }
+    ],
+    "id": "booz-allen-2025"
+  },
+  {
+    "title": "Python and AWS Cloud Developer",
+    "company": "Artemis Consulting",
+    "start": 2019,
+    "end": 2024,
+    "tools": [
+      "GitLab CI",
+      "Selenium"
+    ],
+    "bullets": [
+      {
+        "id": "artemis-consulting-2019.1",
+        "text": "Wrote backend Python code for US Copyright Office for OpenAPI microservices support copyright search."
+      },
+      {
+        "id": "artemis-consulting-2019.2",
+        "text": "Wrote AWS cloud native microservices hosted in ECS, with API Gateway, SQS, AWS Lambda and Elasticsearch integrations."
+      },
+      {
+        "id": "artemis-consulting-2019.3",
+        "text": "Wrote Python microservices hosted in ECS. Wrote GitLab build scripts that deployed all artifacts to ECR. Wrote Terraform code to deploy all other parts of application."
+      },
+      {
+        "id": "artemis-consulting-2019.4",
+        "text": "I wrote the Angular build script and unit tests, using a variety of front end testing methodologies, including test harness, snapshot, end-to-end. Participated in some front end tickets."
+      },
+      {
+        "id": "artemis-consulting-2019.5",
+        "text": "Did release management and implementation. I worked as a team to get major and emergency releases approved by the Change Control Board."
+      },
+      {
+        "id": "artemis-consulting-2019.6",
+        "text": "Worked with project manager to obtain Authority to Operate (ATO), safely and with minimal disruption to customers."
+      },
+      {
+        "id": "artemis-consulting-2019.7",
+        "text": "Supported code and configuration for OAuth and JWT integration with microservices. Also integrated our applications into Keycloak and Login.gov."
+      },
+      {
+        "id": "artemis-consulting-2019.8",
+        "text": "Did unit testing with pytest. Also used LocalStack/Moto, load testing, end-to-end testing."
+      },
+      {
+        "id": "artemis-consulting-2019.9",
+        "text": "Used Locust and Python to load and performance test microservices."
+      },
+      {
+        "id": "artemis-consulting-2019.10",
+        "text": "Maintained good relationships with the client. Participated and complied with all areas of Agile Scrum and SAFe software methodology."
+      },
+      {
+        "id": "artemis-consulting-2019.11",
+        "text": "Made architectural decisions, including AWS service choice, messaging strategy, scaling and reliability strategies."
+      },
+      {
+        "id": "artemis-consulting-2019.12",
+        "text": "Created diagrams and ensured that architectural decisions were compatible with other applications, compliant with FedRAMP restrictions and suitable for long-term use in the Federal Government."
+      },
+      {
+        "id": "artemis-consulting-2019.13",
+        "text": "Wrote Python for microservices, TypeScript for frontend, GitLab build scripts, Terraform code for AWS infrastructure, OpenSearch/Elasticsearch, DynamoDB, Redis and PostgreSQL for persistence."
+      },
+      {
+        "id": "artemis-consulting-2019.14",
+        "text": "Led technical team to deliver the Public Record copyright search engine to production, starting from a greenfield application."
+      },
+      {
+        "id": "artemis-consulting-2019.15",
+        "text": "Supervised software developers, a tester and a business analyst. Conducted technical interviews, wrote tickets, set quality standards, filled skill gaps, retained core dev team for five years."
+      },
+      {
+        "id": "artemis-consulting-2019.16",
+        "text": "Supervised a small team of software developers. I was responsible for mentoring, onboarding, interviewing and developer workstation setup."
+      },
+      {
+        "id": "artemis-consulting-2019.17",
+        "text": "Wrote Python ETL running in ECS for long-running tasks. Worked with Athena for ad hoc queries. Worked with AWS Glue for proof of concept of Oracle to PostgreSQL data import."
+      }
+    ],
+    "id": "artemis-consulting-2019"
+  },
+  {
+    "title": "Systems Architect",
+    "company": "ASRC",
+    "start": 2019,
+    "end": 2019,
+    "tools": [
+      "Kubernetes",
+      "Azure",
+      "Jenkins"
+    ],
+    "bullets": [
+      {
+        "id": "asrc-2019.1",
+        "text": "US Patent & Trademark Office (USPTO): Proofs of concept for Docker, UiPath RPA, chatbots."
+      },
+      {
+        "id": "asrc-2019.2",
+        "text": "Researched and provided advice on technology choice for dockerization, movement to the cloud and container orchestration with Red Hat OpenShift/Kubernetes."
+      },
+      {
+        "id": "asrc-2019.3",
+        "text": "Setup Xibo kiosk proof of concept in AWS EC2 to display employee outreach information in hallways. Wrote Azure chatbot proof of concept for use in server operation and problem remediation."
+      }
+    ],
+    "id": "asrc-2019"
+  },
+  {
+    "title": "Software Developer",
+    "company": "Burson Marsteller",
+    "start": 2016,
+    "end": 2019,
+    "tools": [
+      "Celery",
+      "Ansible"
+    ],
+    "bullets": [
+      {
+        "id": "burson-marsteller-2016.1",
+        "text": "Did maintenance development for AWS cloud native applications."
+      },
+      {
+        "id": "burson-marsteller-2016.2",
+        "text": "Fixed bugs for existing Angular and Django application to fix performance problems."
+      },
+      {
+        "id": "burson-marsteller-2016.3",
+        "text": "Maintenance development on legacy marketing and public relations analytics applications."
+      },
+      {
+        "id": "burson-marsteller-2016.4",
+        "text": "Managed AWS bill and cut AWS spending by scaling down and finding jobs that were consuming excessive compute."
+      },
+      {
+        "id": "burson-marsteller-2016.5",
+        "text": "Configured AWS VPC, subnets, VPC peering and security groups to secure applications and keep them safe from security vulnerabilities."
+      },
+      {
+        "id": "burson-marsteller-2016.6",
+        "text": "To avoid manual building of servers, used Packer, Docker, Vagrant, Ansible and other Infrastructure-as-Code patterns."
+      },
+      {
+        "id": "burson-marsteller-2016.7",
+        "text": "Wrote code for serverless data collection job manager with Step Functions, AWS Lambdas to avoid long-term server maintenance and costs."
+      },
+      {
+        "id": "burson-marsteller-2016.8",
+        "text": "Linux server administration for end-to-end problem handling in AWS EC2 machines to fix server stability."
+      },
+      {
+        "id": "burson-marsteller-2016.9",
+        "text": "Supervised a small team of software developers in two cities."
+      },
+      {
+        "id": "burson-marsteller-2016.10",
+        "text": "Maintained pre-existing machine learning models and wrote new machine learning models with Scikit-learn, random forest models in particular. Used pandas for data processing. I also did new development including Scikit-learn modeling and social media reports."
+      },
+      {
+        "id": "burson-marsteller-2016.11",
+        "text": "Split our monolith application into five components, two microservices using Swagger REST APIs running on Docker. Having simplified the “Big Ball of Mud,” development could safely resume."
+      }
+    ],
+    "id": "burson-marsteller-2016"
+  },
+  {
+    "title": "Senior Software Engineer",
+    "company": "Fors Marsh",
+    "start": 2014,
+    "end": 2016,
+    "tools": [
+      "TypeScript",
+      "JavaScript"
+    ],
+    "bullets": [
+      {
+        "id": "fors-marsh-2014.1",
+        "text": "Supported contracts for NIST and Veterans Affairs, .NET and Python."
+      },
+      {
+        "id": "fors-marsh-2014.2",
+        "text": "Supported AD FS authentication server integration for microservices."
+      },
+      {
+        "id": "fors-marsh-2014.3",
+        "text": "Wrote HTML, CSS, JavaScript for a resume submission application for VA recruitment."
+      },
+      {
+        "id": "fors-marsh-2014.4",
+        "text": "Used C#, SQL Server, .NET to create data import processes for NIST survey data."
+      },
+      {
+        "id": "fors-marsh-2014.5",
+        "text": "Made interactive survey software in Python reliable and deployable to end-user machines."
+      },
+      {
+        "id": "fors-marsh-2014.6",
+        "text": "Migrated websites to HTML5 and from JavaScript to TypeScript. This found bugs and reduced future maintenance costs."
+      },
+      {
+        "id": "fors-marsh-2014.7",
+        "text": "I established an end-to-end automated TFS build, customized for NUnit tests. Wrote PowerShell scripts to automate certain build tasks and deployment tasks."
+      }
+    ],
+    "id": "fors-marsh-2014"
+  },
+  {
+    "title": "Software Developer",
+    "company": "CACI",
+    "start": 2012,
+    "end": 2014,
+    "tools": [
+      "C#",
+      "ASP.NET",
+      "PL/SQL"
+    ],
+    "bullets": [
+      {
+        "id": "caci-2012.1",
+        "text": "DoD at the Pentagon: JavaScript, ASP.NET/C#, Oracle application development."
+      },
+      {
+        "id": "caci-2012.2",
+        "text": "Maintenance developer for a JavaScript, Telerik and ASP.NET hybrid front end."
+      },
+      {
+        "id": "caci-2012.3",
+        "text": "Solved speed, reliability problems with a backend application that generated budget documents."
+      }
+    ],
+    "id": "caci-2012"
+  },
+  {
+    "title": "Senior Consultant",
+    "company": "Procentrix",
+    "start": 2008,
+    "end": 2012,
+    "tools": [
+      "T-SQL",
+      "JavaScript"
+    ],
+    "bullets": [
+      {
+        "id": "procentrix-2008.1",
+        "text": "I maintained a C#, ASP.NET and SQL Server application for TSA to track investigation cases."
+      }
+    ],
+    "id": "procentrix-2008"
+  },
+  {
+    "title": "DBA/Software Developer III",
+    "company": "DRC",
+    "start": 2005,
+    "end": 2008,
+    "tools": [
+      "SSIS",
+      "VB.NET"
+    ],
+    "bullets": [
+      {
+        "id": "drc-2005.1",
+        "text": "Supported contracts for USAF and NARA: SQL DBA and C#/ASP.NET development for various simulation and aircraft maintenance applications."
+      },
+      {
+        "id": "drc-2005.2",
+        "text": "Did SQL Server DBA tasks as well as application development in C#, ASP, ASP.NET."
+      },
+      {
+        "id": "drc-2005.3",
+        "text": "Wrote T-SQL to support automated backups. Performed security hardening. Used scheduled events for monitoring and alerts by email."
+      },
+      {
+        "id": "drc-2005.4",
+        "text": "Supported SQL DTS and SSIS data transfer products for moving data between systems."
+      }
+    ],
+    "id": "drc-2005"
+  },
+  {
+    "title": "Systems Developer I",
+    "company": "Prince William County",
+    "start": 1998,
+    "end": 2005,
+    "tools": [
+      "T-SQL",
+      "Visual FoxPro",
+      "VBA"
+    ],
+    "bullets": [
+      {
+        "id": "prince-william-county-1998.1",
+        "text": "Application support for COTS tax application and development of supplementary applications for Microsoft Access."
+      },
+      {
+        "id": "prince-william-county-1998.2",
+        "text": "Did database development and management with SQL Server for support of accounting reports and tax bill generation. Wrote SQL queries and SQL stored procedures for finding data quality problems before they reached tax bills."
+      }
+    ],
+    "id": "prince-william-county-1998"
+  }
+]

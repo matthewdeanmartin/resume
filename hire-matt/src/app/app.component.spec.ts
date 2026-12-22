@@ -1,3 +1,4 @@
+import { TestBed } from '@angular/core/testing';
 import { describe, expect, it } from 'vitest';
 import resume from '../data/resume.json';
 import { AppComponent } from './app.component';
@@ -74,7 +75,7 @@ describe('Customize', () => {
         expect(job.bullets.length, id + job.company).toBeGreaterThan(0);
   });
   it('is not a simulation and ignores unknown roles', () => {
-    const view = new AppComponent();
+    const view = TestBed.createComponent(AppComponent).componentInstance;
     view.customize('dba');
     expect(view.jobs()).toEqual(jobsFor('dba'));
     expect(view.modified()).toBe(false);
@@ -95,7 +96,7 @@ describe('Customize', () => {
 
 describe('Personnel actions', () => {
   it('scopes decisions by year, supports undo and keeps the original intact', () => {
-    const view = new AppComponent();
+    const view = TestBed.createComponent(AppComponent).componentInstance;
     view.act({ type: 'promote', title: 'Technical Lead' });
     view.setYear(2008);
     view.act({ type: 'fire', reason: 'The contract ended.', reference: true });

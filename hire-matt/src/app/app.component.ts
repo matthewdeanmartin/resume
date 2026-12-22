@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, signal, viewChild } from '@angular/core';
 import { KeyValuePipe } from '@angular/common';
 import {
   LucideMoon,
@@ -74,7 +74,25 @@ import { ResumeText } from './resume-text';
   host: { '[class.dark]': 'dark()' },
 })
 export class AppComponent {
+  readonly fallback = signal('');
+  readonly requestLinks = [
+    ['interview', 'Request an interview'],
+    ['referral', 'Ask for a referral'],
+    ['reference', 'Request a reference'],
+    ['opportunity', 'Send a job opening'],
+    ['explore', 'Explore my experience'],
+    ['developers', 'Try the API'],
+  ];
+  openRequest(intent: string, label: string) {
+    const host = ['localhost', '127.0.0.1'].includes(location.hostname)
+      ? 'http://localhost:8787'
+      : document.querySelector<HTMLMetaElement>('meta[name="hirematt"]')?.content;
+    if (host) location.assign(new URL('/?intent=' + intent, host).href);
+    else this.fallback.set(label + ' — The app isn’t live yet. You can reach me on LinkedIn.');
+  }
   readonly resume = resume;
+  readonly personnel = viewChild.required(Personnel);
+  readonly sharing = viewChild.required(Share);
 
   readonly firstYear = firstYear;
 

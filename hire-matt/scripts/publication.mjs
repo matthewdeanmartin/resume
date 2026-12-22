@@ -103,6 +103,7 @@ function credits() {
 function colophon() {
   const groups = {
     Résumé: [
+      ['Browser console', '<code>matt.help()</code> · v1'],
       ['Edition', link('changelog/#v' + pkg.version, pkg.version)],
       ['First publication', dated.at(-1).day],
       ['Author', link(resume.profiles.GitHub, resume.name)],

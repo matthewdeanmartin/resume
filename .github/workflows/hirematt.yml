@@ -1,0 +1,49 @@
+name: Hire Matt app
+on:
+  push:
+    branches: [main]
+    paths: &app-inputs
+      - 'hirematt/**'
+      - 'hire-matt/src/data/resume.json'
+      - 'hire-matt/tsconfig.json'
+      - 'hire-matt/.nvmrc'
+      - '.github/workflows/hirematt.yml'
+      - '.github/workflows/actions.lock'
+  pull_request:
+    paths: *app-inputs
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hirematt-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: hirematt
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: hire-matt/.nvmrc
+          package-manager-cache: false
+      - name: Check locked actions
+        run: |
+          gh extension install github/gh-actions-lock --pin v0.5.1
+          gh actions-lock --verify
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm audit --audit-level=high
+      - run: npm run check
+      - run: npm run migrate && npm run seed
+      - run: npm exec -- playwright install --with-deps chromium --only-shell
+      - run: npm test

@@ -1,0 +1,36 @@
+{
+  "name": "hirematt",
+  "ratelimits": [
+    {
+      "name": "LIMIT",
+      "namespace_id": "57192",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist/app/browser"
+  },
+  "vars": {
+    "APP_ORIGIN": "http://localhost:8787"
+  },
+  "triggers": {
+    "crons": ["17 4 * * *"]
+  },
+  "d1_databases": [
+    {
+      "binding": "PUBLIC",
+      "database_name": "hirematt-public",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "db/public"
+    },
+    {
+      "binding": "PRIVATE",
+      "database_name": "hirematt-private",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "db/private"
+    }
+  ]
+}
