@@ -11,6 +11,7 @@ workflows:
         - 'actions/deploy-pages@v5.0.1'
         - 'actions/setup-node@v7.2.0'
         - 'actions/upload-pages-artifact@v5.0.1'
+        - 'astral-sh/setup-uv@v10.4.2'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -39,3 +40,8 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a'
+    'astral-sh/setup-uv@v10.4.2':
+        ref: 'v10.4.2'
+        commit: 'sha1-36300bab3f61b84e19f32b6bd26b7897f3c7e951'
+        owner_id: 115962839
+        repo_id: 846733598
