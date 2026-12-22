@@ -2,11 +2,17 @@
   <data class="p-name" [value]="resume.name"></data>
   <data class="p-summary" [value]="resume.summary"></data>
   <nav class="tools" aria-label="Résumé tools">
+    <label class="customize"
+      >Customize
+      <select #edits (change)="choose(edits.value)">
+        @for (item of resume.roles; track item.id) {
+          <option [value]="item.id" [selected]="item.id === role()">{{ item.label }}</option>
+        }
+      </select>
+    </label>
     <div class="downloads">
-      <a href="Matthew_Martin.pdf" download aria-label="Download PDF"
-        ><svg lucideFileDown></svg>PDF</a
-      >
-      <a href="Matthew_Martin.docx" download aria-label="Download Word"
+      <a [href]="edition().pdf" download aria-label="Download PDF"><svg lucideFileDown></svg>PDF</a>
+      <a [href]="edition().docx" download aria-label="Download Word"
         ><svg lucideFileText></svg>Word</a
       >
       <button (click)="print()"><svg lucidePrinter></svg>Print</button>
@@ -164,12 +170,13 @@
       [facts]="!modified()"
       [jobs]="jobs()"
       [redact]="ats()"
+      [role]="role()"
       [year]="year()"
     />
   </main>
 
   @if (modified()) {
-    <app-experience class="print-only" [jobs]="resume.jobs" />
+    <app-experience class="print-only" [jobs]="originalJobs()" [role]="role()" />
   }
   <footer>
     <a href="Matthew_Martin.vcf" download><svg lucideContact></svg>Save contact</a>
@@ -189,4 +196,4 @@
   </footer>
 </div>
 <app-personnel #personnel [jobs]="jobs()" (decided)="act($event)" />
-<app-share #sharing />
+<app-share #sharing [role]="role()" />

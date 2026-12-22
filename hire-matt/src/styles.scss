@@ -1118,3 +1118,27 @@ dialog {
     min-width: 22px;
   }
 }
+.customize {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  select {
+    font: inherit;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    min-height: 34px;
+    padding: 3px 6px;
+  }
+}
+.sheet > .tools {
+  flex-wrap: wrap;
+  gap: 4px 28px;
+}
+@media (max-width: 560px) {
+  .customize {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}

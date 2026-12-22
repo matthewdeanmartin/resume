@@ -8,16 +8,11 @@
         </h3>
         <span class="period">
           @if (facts()) {
-            <time
-              class="dt-start"
-              [class.dt-end]="job.start === job.end"
-              [attr.datetime]="job.start"
-              >{{ job.start }}</time
-            >
+            <time class="dt-start" [attr.datetime]="job.startDate">{{ job.startText }}</time>
             @if (job.end === null) {
               – Current
-            } @else if (job.start !== job.end) {
-              – <time class="dt-end" [attr.datetime]="job.end">{{ job.end }}</time>
+            } @else {
+              – <time class="dt-end" [attr.datetime]="job.endDate">{{ job.endText }}</time>
             }
           } @else {
             {{ period(job) }}
@@ -78,12 +73,12 @@
     }
   </p>
 </section>
-@if (projects().length) {
+@for (group of projects(); track group.name) {
   <section>
     <h2>
-      <span>{{ historical() ? 'Projects' : 'Pre-AI Projects, Handwritten Code' }}</span>
+      <span>{{ group.name }}</span>
     </h2>
-    @for (project of projects(); track project.name) {
+    @for (project of group.items; track project.name) {
       <p class="project">
         <a [href]="project.url">{{ project.name }}</a>
         <app-resume-text [redact]="redact()" [text]="project.description" />

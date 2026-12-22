@@ -5,6 +5,10 @@ export interface Job {
   company: string;
   start: number;
   end: number | null;
+  startText?: string;
+  startDate?: string;
+  endText?: string | null;
+  endDate?: string | null;
   bullets: string[];
   tools: string[];
   fired?: boolean;
@@ -14,8 +18,31 @@ export interface Job {
 export const firstYear = resume.jobs.at(-1)!.start;
 export const present = new Date().getFullYear();
 
-export function jobsAt(year: number): Job[] {
-  return resume.jobs
+export const defaultRole = resume.defaultRole;
+// The complete résumé is the last choice and leaves nothing out.
+const everything = resume.roles.at(-1)!.id;
+
+export function isRole(id: string | null): id is string {
+  return resume.roles.some((role) => role.id === id);
+}
+
+function uses(item: { roles: string[] }, role: string) {
+  return role === everything || item.roles.includes(role);
+}
+
+export function jobsFor(role: string): Job[] {
+  return resume.jobs.map((job) => ({
+    ...job,
+    bullets: job.bullets.filter((bullet) => uses(bullet, role)).map((bullet) => bullet.text),
+  }));
+}
+
+export function projectsFor(role: string) {
+  return resume.projects.filter((project) => uses(project, role));
+}
+
+export function jobsAt(year: number, role = defaultRole): Job[] {
+  return jobsFor(role)
     .filter((job) => job.start <= year)
     .map((job, index) => ({
       ...job,
@@ -28,7 +55,10 @@ export function jobsAt(year: number): Job[] {
 }
 
 export function period(job: Job) {
-  return job.start === job.end ? String(job.start) : job.start + ' – ' + (job.end ?? 'Current');
+  const start = job.startText ?? String(job.start);
+  // A simulated ending has only a year. The real month applies only to the real year.
+  const end = job.end === null ? 'Current' : (job.endText ?? String(job.end));
+  return start === end ? start : start + ' – ' + end;
 }
 
 export function hire(
@@ -137,6 +167,42 @@ const technologies = [
   'SQL Server',
   'SQL',
   '.NET',
+  'CI/CD',
+  'Lambda',
+  'API Gateway',
+  'CloudWatch',
+  'EC2',
+  'VPC',
+  'AWS Glue',
+  'Athena',
+  'Boto3',
+  'JavaScript',
+  'HTML',
+  'HTML5',
+  'CSS',
+  'OAuth',
+  'JWT',
+  'Keycloak',
+  'Login.gov',
+  'AD FS',
+  'Locust',
+  'Kubernetes',
+  'OpenShift',
+  'Packer',
+  'Vagrant',
+  'Ansible',
+  'Linux',
+  'Scikit-learn',
+  'pandas',
+  'Swagger',
+  'Oracle',
+  'Telerik',
+  'T-SQL',
+  'SSIS',
+  'PowerShell',
+  'TFS',
+  'NUnit',
+  'Claude Code',
   ...resume.jobs.flatMap((job) => job.tools),
 ];
 const keywords = [
@@ -177,7 +243,7 @@ const ats = pattern(keywords);
 
 export function skillsFor(jobs: Job[]) {
   const terms = jobs.flatMap((job) => [...(job.bullets.join(' ').match(tech) ?? []), ...job.tools]);
-  return [...new Set(terms.map((term) => (term === 'Lambdas' ? 'AWS Lambda' : term)))];
+  return [...new Set(terms.map((term) => (/^Lambdas?$/.test(term) ? 'AWS Lambda' : term)))];
 }
 
 export function splitKeywords(text: string) {

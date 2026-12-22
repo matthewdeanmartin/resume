@@ -25,8 +25,8 @@ function checkResume(html) {
     const event = experience[i];
     expect(event.type).toEqual(['h-event']);
     expect(event.properties.name).toEqual([job.title]);
-    expect(event.properties.start).toEqual([String(job.start)]);
-    expect(event.properties.end).toEqual(job.end === null ? undefined : [String(job.end)]);
+    expect(event.properties.start).toEqual([job.startDate]);
+    expect(event.properties.end).toEqual(job.end === null ? undefined : [job.endDate]);
     expect(event.properties.location[0].properties.org).toEqual([job.company]);
   }
   expect(skill).toEqual(expect.arrayContaining(['Python', 'AWS', 'SQL Server']));

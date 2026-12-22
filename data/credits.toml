@@ -53,3 +53,11 @@ tool = "Codex"
 line = "Generic Techie import, Angular 22, time machine, ATS view, personnel actions, printing, CI, tests, changelog, credits, colophon and IndieWeb markup"
 source = "2.0.0"
 path = "blob/main/CHANGELOG.md"
+
+[[sessions]]
+date = 2026-12-21
+model = "Claude Opus 5.6"
+tool = "Claude Code"
+line = "Customize list, bullet import for every role, months in job dates and tests"
+source = "Changelog"
+path = "blob/main/CHANGELOG.md"

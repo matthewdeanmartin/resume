@@ -1,5 +1,6 @@
 import { readdir, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import resume from '../src/data/resume.json' with { type: 'json' };
+import { jobs as defaultJobs, projects } from './roles.mjs';
 
 import { url, paths, publish, discovery } from './publication.mjs';
 const dev = process.argv.includes('--dev');
@@ -20,7 +21,7 @@ await save('licenses.txt', licenses.join('\n\n'));
 const index = dev ? '' : await readFile(file('index.html'), 'utf8');
 if (
   !dev &&
-  (!index.includes(resume.jobs[0].bullets[0]) || !index.includes('<base href="/resume/">'))
+  (!index.includes(defaultJobs[0].bullets[0]) || !index.includes('<base href="/resume/">'))
 ) {
   throw new Error('Expected the prerendered résumé at /resume/.');
 }
@@ -119,9 +120,9 @@ await save(
 ${profiles}
 `,
 );
-const jobs = resume.jobs
+const jobs = defaultJobs
   .map(
-    (job) => `### ${job.title}, ${job.company} (${job.start}–${job.end ?? 'Current'})
+    (job) => `### ${job.title}, ${job.company} (${job.startText} – ${job.endText ?? 'Current'})
 
 ${job.bullets.map((line) => '- ' + line).join('\n')}`,
   )
@@ -132,9 +133,9 @@ const full = `${intro}
 
 ${jobs}
 
-## Pre-AI Projects, Handwritten Code
+## ${projects[0].group}
 
-${resume.projects.map((p) => `- [${p.name}](${p.url}) — ${p.description}`).join('\n')}
+${projects.map((p) => `- [${p.name}](${p.url}) — ${p.description}`).join('\n')}
 
 ## Education
 

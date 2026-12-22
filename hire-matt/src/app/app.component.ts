@@ -26,8 +26,11 @@ import resume from '../data/resume.json';
 import {
   Decision,
   decide,
+  defaultRole,
   firstYear,
   futureJobs,
+  isRole,
+  jobsFor,
   rehire,
   jobsAt,
   present,
@@ -75,6 +78,15 @@ export class AppComponent {
 
   readonly firstYear = firstYear;
 
+  readonly role = signal(defaultRole);
+  readonly edition = computed(() => {
+    const role = resume.roles.find((item) => item.id === this.role())!;
+    // The default documents are part of this site. The others live with my profile.
+    return role.id === defaultRole
+      ? { ...role, pdf: 'Matthew_Martin.pdf', docx: 'Matthew_Martin.docx' }
+      : role;
+  });
+  readonly originalJobs = computed(() => jobsFor(this.role()));
   readonly year = signal(present);
   readonly dark = signal(false);
   readonly ats = signal(false);
@@ -98,7 +110,7 @@ export class AppComponent {
     const year = this.year();
     const jobs = this.decisions().reduce(
       (jobs, change) => decide(jobs, change.decision, year),
-      jobsAt(year),
+      jobsAt(year, this.role()),
     );
     return this.future() ? (this.projected().at(-1)?.jobs ?? futureJobs(jobs, false)) : jobs;
   });
@@ -126,6 +138,19 @@ export class AppComponent {
         return 'I got a promotion.';
     }
   });
+
+  /** Choose which bullets to show. Every version is my real résumé, so this isn't a simulation. */
+  customize(id: string | null) {
+    if (!isRole(id)) return;
+    this.role.set(id);
+    this.projected.set([]);
+  }
+
+  choose(id: string) {
+    this.customize(id);
+    const query = this.role() === defaultRole ? '' : '?role=' + this.role();
+    history.replaceState(null, '', location.pathname + query);
+  }
 
   setYear(value: number) {
     this.year.set(Math.min(value, present));

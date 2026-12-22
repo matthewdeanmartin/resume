@@ -3,6 +3,7 @@ import { micromark } from 'micromark';
 import { parse } from 'smol-toml';
 import pkg from '../package.json' with { type: 'json' };
 import resume from '../src/data/resume.json' with { type: 'json' };
+import { label as edition } from './roles.mjs';
 
 export const url = 'https://matthewdeanmartin.github.io/resume/';
 const repo = resume.profiles.GitHub + '/resume';
@@ -107,7 +108,8 @@ function colophon() {
       ['Author', link(resume.profiles.GitHub, resume.name)],
       [
         'Source',
-        'Generic Techie · ' +
+        edition +
+          ' · ' +
           link('Matthew_Martin.docx', 'Word') +
           ' · ' +
           link('Matthew_Martin.pdf', 'PDF'),

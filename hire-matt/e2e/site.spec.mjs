@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import resume from '../src/data/resume.json' with { type: 'json' };
+import { jobs } from '../scripts/roles.mjs';
 
 const site = 'https://matthewdeanmartin.github.io/resume/';
 const button = (page, name) => page.getByRole('button', { name, exact: true });
@@ -38,7 +39,7 @@ test('the prerendered profile, assets and local links work without JavaScript', 
     expect(asset.ok(), url.href).toBeTruthy();
   }
   const markdown = await (await request.get('llms-full.txt')).text();
-  expect(markdown).toContain(resume.jobs[1].bullets[0]);
+  expect(markdown).toContain(jobs[1].bullets[0]);
   expect(markdown).not.toMatch(/AI Assistant|Slop Code|Fire Matt/);
   expect(await (await request.get('sitemap.xml')).text()).toContain('<loc>' + site + '</loc>');
   await page.close();
@@ -83,6 +84,48 @@ test('hire, promote, exit interview, undo and reset', async ({ page }) => {
   await expect(button(page, 'Fire')).toBeEnabled();
   await button(page, 'Reset').click();
   await expect(title).toHaveText('DevOps Engineer');
+});
+
+test('Customize changes the bullets, downloads, shared link and printout', async ({ page }) => {
+  const count = (id) =>
+    resume.jobs
+      .flatMap((job) => job.bullets)
+      .filter((bullet) => id === 'complete' || bullet.roles.includes(id)).length;
+  const bullets = page.locator('main article li');
+  const choice = page.getByLabel('Customize');
+  await page.goto('./');
+  await expect(choice.locator('option:checked')).toHaveText('Developer and DevOps');
+  await expect(bullets).toHaveCount(count(resume.defaultRole));
+  await choice.selectOption({ label: 'Everything' });
+  await expect(bullets).toHaveCount(count('complete'));
+  await expect(page.locator('main .project')).toHaveCount(resume.projects.length);
+  await choice.selectOption({ label: 'DBA' });
+  await expect(bullets).toHaveCount(count('dba'));
+  await expect(page).toHaveURL(/\?role=dba$/);
+  await expect(page.getByRole('link', { name: 'Download PDF' })).toHaveAttribute(
+    'href',
+    /Matthew_Martin_dba\.pdf$/,
+  );
+  await button(page, 'Share').click();
+  await expect(page.getByRole('dialog').getByRole('textbox')).toHaveValue(site + '?role=dba');
+  await page.keyboard.press('Escape');
+
+  await page.reload();
+  await expect(choice.locator('option:checked')).toHaveText('DBA');
+  await expect(bullets).toHaveCount(count('dba'));
+  await button(page, 'Simulator').click();
+  await page.getByRole('slider').press('Home');
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('article li:visible')).toHaveCount(count('dba'));
+  await page.emulateMedia({ media: 'screen' });
+  await button(page, 'Reset').click();
+  await page.keyboard.press('Escape');
+  await choice.selectOption({ label: 'Developer and DevOps' });
+  await expect(page).toHaveURL(/\/resume\/$/);
+  await expect(page.getByRole('link', { name: 'Download PDF' })).toHaveAttribute(
+    'href',
+    'Matthew_Martin.pdf',
+  );
 });
 
 test('the time machine controls jobs, skills and summary', async ({ page }) => {
@@ -146,7 +189,7 @@ test('future jobs and ATS are screen-only, even after a promotion', async ({ pag
   const print = await page.locator('body').innerText();
   expect(print).not.toMatch(/AI Assistant|Slop Code|Senior DevOps|Hire Matt|time machine|ATS view/);
   expect(print).toContain(resume.jobs[0].title);
-  expect(print).toContain(resume.jobs[0].bullets[0]);
+  expect(print).toContain(jobs[0].bullets[0]);
   await expect(page.locator('article:visible')).toHaveCount(resume.jobs.length);
   await page.emulateMedia({ media: 'screen' });
   await button(page, 'Reset').click();
@@ -216,7 +259,7 @@ test('past roles have independent promotion and firing actions', async ({ page }
   await dialog.getByLabel('Reason for firing').selectOption({ index: 2 });
   await button(dialog, 'Fire Matt').click();
   await expect(artemis).toContainText('Fired');
-  await expect(artemis.locator('.period')).toHaveText('2019 – 2024');
+  await expect(artemis.locator('.period')).toHaveText('Sept 2019 – Oct 2024');
   await expect(jobs.first().locator('h3')).toHaveText('DevOps Engineer');
   await button(page, 'Simulator').click();
   await button(page, 'Undo').click();

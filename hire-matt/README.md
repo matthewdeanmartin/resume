@@ -18,15 +18,21 @@ Open <http://127.0.0.1:4173/resume/>. The publish directory is `dist/hire-matt/b
 
 ## Refresh my résumé
 
-The checked-in snapshot is enough to build the site. To refresh it, check out `matthewdeanmartin` beside this repository and use Python 3.11 or later.
+The checked-in snapshot is enough to build the site. To refresh it, check out `matthewdeanmartin` and the private `resume_rubrics` beside this repository and use Python 3.11 or later.
 
 ```sh
 npm run sync
 ```
 
-Alternatively, run `python scripts/sync.py /path/to/matthewdeanmartin`. Review the resulting diff in `src/data/resume.json` and the downloads in `public/` together.
+Run `make recut` in `resume_rubrics` first if the master changed. Alternatively, run `python scripts/sync.py /path/to/matthewdeanmartin /path/to/resume_rubrics`. Review the resulting diff in `src/data/resume.json` and the downloads in `public/` together.
 
-The Generic Techie Word document supplies the dates, job titles, bullets, education and projects. The script copies the matching PDF and Word documents. It imports only selected profiles and technology names from the TOML files. The first commits on the three linked branches supply the project years recorded in the script.
+`resume_rubrics/public_master/bullets.json` supplies the dates, job titles, bullets and projects, and lists the roles that use each one. It leaves out private entries. The published Word document supplies the contact details and education. The script stops if its bullets differ from the default role's. It copies the matching PDF and Word documents, and takes the list of roles, profiles and technology names from the TOML files. Project years are the dates of first commits.
+
+## Customize
+
+The Customize list has one entry for each public résumé. The default is `generic-techie`, shown as Developer and DevOps. Everything shows all the bullets. Set the default and any display names at the top of `scripts/sync.py`.
+
+A link such as `?role=devops-engineer` opens that version. Print, Share and the downloads follow the choice. The other roles' PDF and Word files are served from the `matthewdeanmartin` site. Static files such as `resume.md` always use the default.
 
 The time machine uses whole years. If two jobs overlap in a year, the last job that started is active. Technologies are associated with jobs. The ATS view uses a local keyword list. Its black bars are a visual effect and the underlying text is still available.
 

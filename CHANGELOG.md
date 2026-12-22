@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Changed
 - Grayscale layout, résumé simulator in the toolbar and individual Promote and Fire controls for each job.
+- Months in my job dates, and Developer and DevOps as the name of the default résumé.
+
+### Added
+- A Customize list with a version of my résumé for each kind of job, or everything at once.
 
 ## [2.0.0] - 2026-12-21
 ### Added

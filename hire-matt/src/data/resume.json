@@ -12,22 +12,197 @@
     "Mastodon": "https://mastodon.social/@mistersql",
     "Bluesky": "https://bsky.app/profile/mistersql.bsky.social"
   },
+  "defaultRole": "generic-techie",
+  "roles": [
+    {
+      "id": "generic-techie",
+      "label": "Developer and DevOps",
+      "pdf": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_generic_techie.pdf",
+      "docx": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_generic_techie.docx"
+    },
+    {
+      "id": "devops-engineer",
+      "label": "DevOps Engineer",
+      "pdf": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_devops_engineer.pdf",
+      "docx": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_devops_engineer.docx"
+    },
+    {
+      "id": "aws-cloud-engineer",
+      "label": "AWS Cloud Engineer",
+      "pdf": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_aws_cloud_engineer.pdf",
+      "docx": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_aws_cloud_engineer.docx"
+    },
+    {
+      "id": "platform-engineer",
+      "label": "Platform Engineer",
+      "pdf": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_platform_engineer.pdf",
+      "docx": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_platform_engineer.docx"
+    },
+    {
+      "id": "site-reliability-engineer",
+      "label": "Site Reliability Engineer",
+      "pdf": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_site_reliability_engineer.pdf",
+      "docx": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_site_reliability_engineer.docx"
+    },
+    {
+      "id": "python-developer",
+      "label": "Python Developer",
+      "pdf": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_python_developer.pdf",
+      "docx": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_python_developer.docx"
+    },
+    {
+      "id": "typescript-developer",
+      "label": "TypeScript Developer",
+      "pdf": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_typescript_developer.pdf",
+      "docx": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_typescript_developer.docx"
+    },
+    {
+      "id": "data-developer",
+      "label": "Data Developer",
+      "pdf": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_data_developer.pdf",
+      "docx": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_data_developer.docx"
+    },
+    {
+      "id": "dba",
+      "label": "DBA",
+      "pdf": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_dba.pdf",
+      "docx": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_dba.docx"
+    },
+    {
+      "id": "tech-lead",
+      "label": "Tech Lead",
+      "pdf": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_tech_lead.pdf",
+      "docx": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_tech_lead.docx"
+    },
+    {
+      "id": "ai-engineer",
+      "label": "AI Engineer",
+      "pdf": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_ai_engineer.pdf",
+      "docx": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_ai_engineer.docx"
+    },
+    {
+      "id": "complete",
+      "label": "Everything",
+      "pdf": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_complete.pdf",
+      "docx": "https://matthewdeanmartin.github.io/matthewdeanmartin/resumes/Matthew_Martin_complete.docx"
+    }
+  ],
   "jobs": [
     {
       "title": "DevOps Engineer",
       "company": "Booz Allen",
       "start": 2025,
       "end": null,
+      "startText": "Feb 2025",
+      "startDate": "2025-02",
+      "endText": null,
+      "endDate": null,
       "tools": [
         "CloudFormation",
         "Docker",
         "AWS Lambda"
       ],
       "bullets": [
-        "Wrote TypeScript CDK to deploy AWS Cloud infrastructure for a payments application.",
-        "Wrote GitLab pipelines to integrate Angular, Java, Python, PostgreSQL applications with AWS cloud services and deployed them to ECS.",
-        "Wrote infrastructure as code for a federal financial institution using TypeScript CDK, GitLab, Bash, including unit, integration and snapshot tests. Tests found unexpected changes, bugs, and security issues.",
-        "Worked with the client to architect AWS serverless application. Developed it using Python Lambdas, SQS, SNS, S3, EventBridge, DynamoDB. Features chosen to guarantee run to completion, with retries and failure alerts."
+        {
+          "text": "Wrote TypeScript CDK to deploy AWS Cloud infrastructure for a payments application.",
+          "roles": [
+            "aws-cloud-engineer",
+            "generic-techie",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Maintained GitLab pipelines for automated deployment using Bash, YAML and Docker. My pipelines ran unattended and caught code quality problems early.",
+          "roles": [
+            "devops-engineer",
+            "platform-engineer",
+            "site-reliability-engineer"
+          ]
+        },
+        {
+          "text": "Created and maintained deployment pipelines in GitLab to comply with the organization’s change controls. Established and implemented quality gates to shift-left problem detection to earlier in the development lifecycle.",
+          "roles": [
+            "devops-engineer",
+            "platform-engineer",
+            "site-reliability-engineer",
+            "tech-lead"
+          ]
+        },
+        {
+          "text": "Wrote GitLab pipelines to integrate Angular, Java, Python, PostgreSQL applications with AWS cloud services and deployed them to ECS.",
+          "roles": [
+            "ai-engineer",
+            "aws-cloud-engineer",
+            "data-developer",
+            "dba",
+            "devops-engineer",
+            "generic-techie",
+            "platform-engineer",
+            "python-developer",
+            "tech-lead",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Wrote infrastructure as code for a federal financial institution using TypeScript CDK, GitLab, Bash, including unit, integration and snapshot tests. Tests found unexpected changes, bugs, and security issues.",
+          "roles": [
+            "ai-engineer",
+            "aws-cloud-engineer",
+            "dba",
+            "devops-engineer",
+            "generic-techie",
+            "platform-engineer",
+            "python-developer",
+            "site-reliability-engineer",
+            "tech-lead",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Wrote serverless parts of a data transfer application with Lambda compute orchestrated with EventBridge and SQS queues.",
+          "roles": [
+            "data-developer",
+            "dba"
+          ]
+        },
+        {
+          "text": "Worked with the client to architect AWS serverless application. Developed it using Python Lambdas, SQS, SNS, S3, EventBridge, DynamoDB. Features chosen to guarantee run to completion, with retries and failure alerts.",
+          "roles": [
+            "ai-engineer",
+            "aws-cloud-engineer",
+            "data-developer",
+            "dba",
+            "generic-techie",
+            "platform-engineer",
+            "python-developer",
+            "site-reliability-engineer",
+            "tech-lead",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Supported a CloudWatch Alerts application which alerted the Site Reliability team of issues. Wrote scripts to support site reliability run books for event remediation, for payment failures or accounting file transmission failures.",
+          "roles": [
+            "aws-cloud-engineer",
+            "dba",
+            "devops-engineer",
+            "site-reliability-engineer"
+          ]
+        },
+        {
+          "text": "Handwrote code in an environment that banned LLM code generation until recently.",
+          "roles": []
+        },
+        {
+          "text": "Used Claude Code and Duo for AI coding in a variety of workflows to deliver much more code without a reduction in quality.",
+          "roles": [
+            "ai-engineer"
+          ]
+        },
+        {
+          "text": "Responsible for ongoing cybersecurity scanning and response for the team’s applications.",
+          "roles": []
+        }
       ]
     },
     {
@@ -35,16 +210,168 @@
       "company": "Artemis Consulting",
       "start": 2019,
       "end": 2024,
+      "startText": "Sept 2019",
+      "startDate": "2019-09",
+      "endText": "Oct 2024",
+      "endDate": "2024-10",
       "tools": [
         "GitLab CI",
         "Selenium"
       ],
       "bullets": [
-        "Wrote backend Python code for US Copyright Office for OpenAPI microservices support copyright search.",
-        "Wrote Python microservices hosted in ECS. Wrote GitLab build scripts that deployed all artifacts to ECR. Wrote Terraform code to deploy all other parts of application.",
-        "Did unit testing with pytest. Also used LocalStack/Moto, load testing, end-to-end testing.",
-        "Wrote Python for microservices, TypeScript for frontend, GitLab build scripts, Terraform code for AWS infrastructure, OpenSearch/Elasticsearch, DynamoDB, Redis and PostgreSQL for persistence.",
-        "Led technical team to deliver the Public Record copyright search engine to production, starting from a greenfield application."
+        {
+          "text": "Wrote backend Python code for US Copyright Office for OpenAPI microservices support copyright search.",
+          "roles": [
+            "ai-engineer",
+            "generic-techie",
+            "python-developer"
+          ]
+        },
+        {
+          "text": "Wrote AWS cloud native microservices hosted in ECS, with API Gateway, SQS, AWS Lambda and Elasticsearch integrations.",
+          "roles": [
+            "aws-cloud-engineer",
+            "data-developer",
+            "dba"
+          ]
+        },
+        {
+          "text": "Wrote Python microservices hosted in ECS. Wrote GitLab build scripts that deployed all artifacts to ECR. Wrote Terraform code to deploy all other parts of application.",
+          "roles": [
+            "ai-engineer",
+            "aws-cloud-engineer",
+            "devops-engineer",
+            "generic-techie",
+            "platform-engineer",
+            "python-developer",
+            "site-reliability-engineer",
+            "tech-lead"
+          ]
+        },
+        {
+          "text": "I wrote the Angular build script and unit tests, using a variety of front end testing methodologies, including test harness, snapshot, end-to-end. Participated in some front end tickets.",
+          "roles": [
+            "devops-engineer",
+            "platform-engineer",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Did release management and implementation. I worked as a team to get major and emergency releases approved by the Change Control Board.",
+          "roles": [
+            "devops-engineer",
+            "platform-engineer",
+            "site-reliability-engineer",
+            "tech-lead"
+          ]
+        },
+        {
+          "text": "Worked with project manager to obtain Authority to Operate (ATO), safely and with minimal disruption to customers.",
+          "roles": [
+            "aws-cloud-engineer",
+            "dba",
+            "devops-engineer",
+            "platform-engineer",
+            "site-reliability-engineer"
+          ]
+        },
+        {
+          "text": "Supported code and configuration for OAuth and JWT integration with microservices. Also integrated our applications into Keycloak and Login.gov.",
+          "roles": [
+            "aws-cloud-engineer",
+            "dba",
+            "platform-engineer",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Did unit testing with pytest. Also used LocalStack/Moto, load testing, end-to-end testing.",
+          "roles": [
+            "ai-engineer",
+            "aws-cloud-engineer",
+            "data-developer",
+            "devops-engineer",
+            "generic-techie",
+            "platform-engineer",
+            "python-developer",
+            "site-reliability-engineer",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Used Locust and Python to load and performance test microservices.",
+          "roles": [
+            "dba",
+            "devops-engineer",
+            "python-developer",
+            "site-reliability-engineer"
+          ]
+        },
+        {
+          "text": "Maintained good relationships with the client. Participated and complied with all areas of Agile Scrum and SAFe software methodology.",
+          "roles": [
+            "tech-lead"
+          ]
+        },
+        {
+          "text": "Made architectural decisions, including AWS service choice, messaging strategy, scaling and reliability strategies.",
+          "roles": [
+            "aws-cloud-engineer",
+            "site-reliability-engineer",
+            "tech-lead"
+          ]
+        },
+        {
+          "text": "Created diagrams and ensured that architectural decisions were compatible with other applications, compliant with FedRAMP restrictions and suitable for long-term use in the Federal Government.",
+          "roles": [
+            "tech-lead"
+          ]
+        },
+        {
+          "text": "Wrote Python for microservices, TypeScript for frontend, GitLab build scripts, Terraform code for AWS infrastructure, OpenSearch/Elasticsearch, DynamoDB, Redis and PostgreSQL for persistence.",
+          "roles": [
+            "ai-engineer",
+            "data-developer",
+            "dba",
+            "generic-techie",
+            "python-developer",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Led technical team to deliver the Public Record copyright search engine to production, starting from a greenfield application.",
+          "roles": [
+            "ai-engineer",
+            "aws-cloud-engineer",
+            "data-developer",
+            "dba",
+            "devops-engineer",
+            "generic-techie",
+            "platform-engineer",
+            "site-reliability-engineer",
+            "tech-lead",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Supervised software developers, a tester and a business analyst. Conducted technical interviews, wrote tickets, set quality standards, filled skill gaps, retained core dev team for five years.",
+          "roles": [
+            "tech-lead"
+          ]
+        },
+        {
+          "text": "Supervised a small team of software developers. I was responsible for mentoring, onboarding, interviewing and developer workstation setup.",
+          "roles": []
+        },
+        {
+          "text": "Wrote Python ETL running in ECS for long-running tasks. Worked with Athena for ad hoc queries. Worked with AWS Glue for proof of concept of Oracle to PostgreSQL data import.",
+          "roles": [
+            "ai-engineer",
+            "data-developer",
+            "dba",
+            "python-developer"
+          ]
+        }
       ]
     },
     {
@@ -52,13 +379,45 @@
       "company": "ASRC",
       "start": 2019,
       "end": 2019,
+      "startText": "Mar 2019",
+      "startDate": "2019-03",
+      "endText": "Sept 2019",
+      "endDate": "2019-09",
       "tools": [
         "Kubernetes",
         "Azure",
         "Jenkins"
       ],
       "bullets": [
-        "US Patent & Trademark Office (USPTO): Proofs of concept for Docker, UiPath RPA, chatbots."
+        {
+          "text": "US Patent & Trademark Office (USPTO): Proofs of concept for Docker, UiPath RPA, chatbots.",
+          "roles": [
+            "ai-engineer",
+            "data-developer",
+            "devops-engineer",
+            "generic-techie",
+            "platform-engineer",
+            "python-developer",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Researched and provided advice on technology choice for dockerization, movement to the cloud and container orchestration with Red Hat OpenShift/Kubernetes.",
+          "roles": [
+            "aws-cloud-engineer",
+            "dba",
+            "platform-engineer",
+            "site-reliability-engineer",
+            "tech-lead"
+          ]
+        },
+        {
+          "text": "Setup Xibo kiosk proof of concept in AWS EC2 to display employee outreach information in hallways. Wrote Azure chatbot proof of concept for use in server operation and problem remediation.",
+          "roles": [
+            "ai-engineer",
+            "aws-cloud-engineer"
+          ]
+        }
       ]
     },
     {
@@ -66,13 +425,94 @@
       "company": "Burson Marsteller",
       "start": 2016,
       "end": 2019,
+      "startText": "Jun 2016",
+      "startDate": "2016-06",
+      "endText": "Mar 2019",
+      "endDate": "2019-03",
       "tools": [
         "Celery",
         "Ansible"
       ],
       "bullets": [
-        "Fixed bugs for existing Angular and Django application to fix performance problems.",
-        "Wrote code for serverless data collection job manager with Step Functions, AWS Lambdas to avoid long-term server maintenance and costs."
+        {
+          "text": "Did maintenance development for AWS cloud native applications.",
+          "roles": []
+        },
+        {
+          "text": "Fixed bugs for existing Angular and Django application to fix performance problems.",
+          "roles": [
+            "generic-techie",
+            "python-developer",
+            "tech-lead",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Maintenance development on legacy marketing and public relations analytics applications.",
+          "roles": [
+            "dba"
+          ]
+        },
+        {
+          "text": "Managed AWS bill and cut AWS spending by scaling down and finding jobs that were consuming excessive compute.",
+          "roles": [
+            "aws-cloud-engineer",
+            "site-reliability-engineer"
+          ]
+        },
+        {
+          "text": "Configured AWS VPC, subnets, VPC peering and security groups to secure applications and keep them safe from security vulnerabilities.",
+          "roles": [
+            "aws-cloud-engineer",
+            "dba",
+            "devops-engineer",
+            "platform-engineer",
+            "site-reliability-engineer"
+          ]
+        },
+        {
+          "text": "To avoid manual building of servers, used Packer, Docker, Vagrant, Ansible and other Infrastructure-as-Code patterns.",
+          "roles": [
+            "devops-engineer",
+            "platform-engineer"
+          ]
+        },
+        {
+          "text": "Wrote code for serverless data collection job manager with Step Functions, AWS Lambdas to avoid long-term server maintenance and costs.",
+          "roles": [
+            "aws-cloud-engineer",
+            "data-developer",
+            "generic-techie"
+          ]
+        },
+        {
+          "text": "Linux server administration for end-to-end problem handling in AWS EC2 machines to fix server stability.",
+          "roles": [
+            "devops-engineer",
+            "site-reliability-engineer"
+          ]
+        },
+        {
+          "text": "Supervised a small team of software developers in two cities.",
+          "roles": [
+            "tech-lead"
+          ]
+        },
+        {
+          "text": "Maintained pre-existing machine learning models and wrote new machine learning models with Scikit-learn, random forest models in particular. Used pandas for data processing. I also did new development including Scikit-learn modeling and social media reports.",
+          "roles": [
+            "ai-engineer",
+            "data-developer",
+            "python-developer"
+          ]
+        },
+        {
+          "text": "Split our monolith application into five components, two microservices using Swagger REST APIs running on Docker. Having simplified the “Big Ball of Mud,” development could safely resume.",
+          "roles": [
+            "platform-engineer",
+            "tech-lead"
+          ]
+        }
       ]
     },
     {
@@ -80,12 +520,67 @@
       "company": "Fors Marsh",
       "start": 2014,
       "end": 2016,
+      "startText": "Jul 2014",
+      "startDate": "2014-07",
+      "endText": "Jun 2016",
+      "endDate": "2016-06",
       "tools": [
         "TypeScript",
         "JavaScript"
       ],
       "bullets": [
-        "Made interactive survey software in Python reliable and deployable to end-user machines."
+        {
+          "text": "Supported contracts for NIST and Veterans Affairs, .NET and Python.",
+          "roles": []
+        },
+        {
+          "text": "Supported AD FS authentication server integration for microservices.",
+          "roles": [
+            "aws-cloud-engineer",
+            "platform-engineer",
+            "tech-lead"
+          ]
+        },
+        {
+          "text": "Wrote HTML, CSS, JavaScript for a resume submission application for VA recruitment.",
+          "roles": [
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Used C#, SQL Server, .NET to create data import processes for NIST survey data.",
+          "roles": [
+            "ai-engineer",
+            "data-developer",
+            "dba"
+          ]
+        },
+        {
+          "text": "Made interactive survey software in Python reliable and deployable to end-user machines.",
+          "roles": [
+            "ai-engineer",
+            "dba",
+            "generic-techie",
+            "python-developer",
+            "site-reliability-engineer"
+          ]
+        },
+        {
+          "text": "Migrated websites to HTML5 and from JavaScript to TypeScript. This found bugs and reduced future maintenance costs.",
+          "roles": [
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "I established an end-to-end automated TFS build, customized for NUnit tests. Wrote PowerShell scripts to automate certain build tasks and deployment tasks.",
+          "roles": [
+            "aws-cloud-engineer",
+            "devops-engineer",
+            "platform-engineer",
+            "site-reliability-engineer",
+            "tech-lead"
+          ]
+        }
       ]
     },
     {
@@ -93,13 +588,45 @@
       "company": "CACI",
       "start": 2012,
       "end": 2014,
+      "startText": "Aug 2012",
+      "startDate": "2012-08",
+      "endText": "Jul 2014",
+      "endDate": "2014-07",
       "tools": [
         "C#",
         "ASP.NET",
         "PL/SQL"
       ],
       "bullets": [
-        "Solved speed, reliability problems with a backend application that generated budget documents."
+        {
+          "text": "DoD at the Pentagon: JavaScript, ASP.NET/C#, Oracle application development.",
+          "roles": [
+            "dba",
+            "tech-lead",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Maintenance developer for a JavaScript, Telerik and ASP.NET hybrid front end.",
+          "roles": [
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Solved speed, reliability problems with a backend application that generated budget documents.",
+          "roles": [
+            "ai-engineer",
+            "aws-cloud-engineer",
+            "data-developer",
+            "dba",
+            "devops-engineer",
+            "generic-techie",
+            "platform-engineer",
+            "python-developer",
+            "site-reliability-engineer",
+            "tech-lead"
+          ]
+        }
       ]
     },
     {
@@ -107,12 +634,31 @@
       "company": "Procentrix",
       "start": 2008,
       "end": 2012,
+      "startText": "May 2008",
+      "startDate": "2008-05",
+      "endText": "Aug 2012",
+      "endDate": "2012-08",
       "tools": [
         "T-SQL",
         "JavaScript"
       ],
       "bullets": [
-        "I maintained a C#, ASP.NET and SQL Server application for TSA to track investigation cases."
+        {
+          "text": "I maintained a C#, ASP.NET and SQL Server application for TSA to track investigation cases.",
+          "roles": [
+            "ai-engineer",
+            "aws-cloud-engineer",
+            "data-developer",
+            "dba",
+            "devops-engineer",
+            "generic-techie",
+            "platform-engineer",
+            "python-developer",
+            "site-reliability-engineer",
+            "tech-lead",
+            "typescript-developer"
+          ]
+        }
       ]
     },
     {
@@ -120,12 +666,48 @@
       "company": "DRC",
       "start": 2005,
       "end": 2008,
+      "startText": "May 2005",
+      "startDate": "2005-05",
+      "endText": "May 2008",
+      "endDate": "2008-05",
       "tools": [
         "SSIS",
         "VB.NET"
       ],
       "bullets": [
-        "Supported contracts for USAF and NARA: SQL DBA and C#/ASP.NET development for various simulation and aircraft maintenance applications."
+        {
+          "text": "Supported contracts for USAF and NARA: SQL DBA and C#/ASP.NET development for various simulation and aircraft maintenance applications.",
+          "roles": [
+            "aws-cloud-engineer",
+            "generic-techie",
+            "tech-lead",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Did SQL Server DBA tasks as well as application development in C#, ASP, ASP.NET.",
+          "roles": [
+            "dba",
+            "platform-engineer"
+          ]
+        },
+        {
+          "text": "Wrote T-SQL to support automated backups. Performed security hardening. Used scheduled events for monitoring and alerts by email.",
+          "roles": [
+            "dba",
+            "devops-engineer",
+            "site-reliability-engineer"
+          ]
+        },
+        {
+          "text": "Supported SQL DTS and SSIS data transfer products for moving data between systems.",
+          "roles": [
+            "ai-engineer",
+            "data-developer",
+            "dba",
+            "python-developer"
+          ]
+        }
       ]
     },
     {
@@ -133,33 +715,110 @@
       "company": "Prince William County",
       "start": 1998,
       "end": 2005,
+      "startText": "Oct 1998",
+      "startDate": "1998-10",
+      "endText": "May 2005",
+      "endDate": "2005-05",
       "tools": [
         "T-SQL",
         "Visual FoxPro",
         "VBA"
       ],
       "bullets": [
-        "Did database development and management with SQL Server for support of accounting reports and tax bill generation. Wrote SQL queries and SQL stored procedures for finding data quality problems before they reached tax bills."
+        {
+          "text": "Application support for COTS tax application and development of supplementary applications for Microsoft Access.",
+          "roles": [
+            "dba",
+            "tech-lead",
+            "typescript-developer"
+          ]
+        },
+        {
+          "text": "Did database development and management with SQL Server for support of accounting reports and tax bill generation. Wrote SQL queries and SQL stored procedures for finding data quality problems before they reached tax bills.",
+          "roles": [
+            "ai-engineer",
+            "aws-cloud-engineer",
+            "data-developer",
+            "dba",
+            "devops-engineer",
+            "generic-techie",
+            "platform-engineer",
+            "python-developer",
+            "site-reliability-engineer"
+          ]
+        }
       ]
     }
   ],
   "projects": [
     {
+      "name": "Ghost in the Lenovo",
+      "year": 2026,
+      "url": "https://github.com/matthewdeanmartin/ghost",
+      "group": "AI Projects",
+      "roles": [
+        "ai-engineer",
+        "devops-engineer"
+      ],
+      "description": "AI generated app that uses a local model to execute monitoring and runbooks on a single-computer. This site-reliability agent is used to take action on problems like restarting docker desktop"
+    },
+    {
+      "name": "ai_shell",
+      "year": 2023,
+      "url": "https://github.com/matthewdeanmartin/ai_shell",
+      "group": "AI Projects",
+      "roles": [
+        "ai-engineer"
+      ],
+      "description": "Partially handwritten python code to create a Claude Code coding agent a few years before it was viable. Worked for contrived bug fixes."
+    },
+    {
+      "name": "paipi",
+      "year": 2025,
+      "url": "https://github.com/matthewdeanmartin/paipi",
+      "group": "AI Projects",
+      "roles": [
+        "ai-engineer"
+      ],
+      "description": "AI generated project to demonstrate RAG. Allows for searching for python packages and generating the ones that don’t exist."
+    },
+    {
       "name": "Dedlin",
       "year": 2022,
       "url": "https://github.com/matthewdeanmartin/dedlin/tree/last_code_before_ai",
+      "group": "Pre-AI Projects, Handwritten Code",
+      "roles": [
+        "data-developer",
+        "generic-techie",
+        "python-developer",
+        "typescript-developer"
+      ],
       "description": "Python text editor similar to edlin. Written to see if it would make for a good interview question."
     },
     {
       "name": "jiggle_version",
       "year": 2018,
       "url": "https://github.com/matthewdeanmartin/jiggle_version/tree/last_code_before_ai",
+      "group": "Pre-AI Projects, Handwritten Code",
+      "roles": [
+        "data-developer",
+        "generic-techie",
+        "python-developer",
+        "typescript-developer"
+      ],
       "description": "Python version number management and synchronization tool."
     },
     {
       "name": "Toki pona parser",
       "year": 2014,
       "url": "https://github.com/matthewdeanmartin/tokipona.parser/tree/last_code_before_ai",
+      "group": "Pre-AI Projects, Handwritten Code",
+      "roles": [
+        "data-developer",
+        "generic-techie",
+        "python-developer",
+        "typescript-developer"
+      ],
       "description": "Natural language parser in C#/.NET using mostly order of operator precedence to parse an artificial language. Useful for spell, grammar check, syntax highlighting and linguistic gloss creation."
     }
   ]
